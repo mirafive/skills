@@ -23,7 +23,7 @@ The question: which campaign and ad sold what, after refunds?
 - Goal `shop`. Revenue counts on the payment day.
 - Conversion: the order. Product view, cart and checkout are steps of the checkout funnel (mirafive-funnels).
 - `revenueInherits` stays off: an order is credited to the journey that led to it.
-- Model: last non-direct is the usual choice for a shop. Time decay is made for short buying cycles; show the comparison (`get_attribution` with `models: true`) before proposing a change.
+- Model: keep the project's model unless the person has a reason from their own numbers. When buying takes several visits (`get_journeys` has the touchpoints and the days to convert), show the comparison (`get_attribution` with `models: true`) and let the person decide whether a model that also credits earlier visits describes the shop better.
 - Money: the shop system (Shopify through `connect_connector`) or the payment provider (Stripe). The ad platforms for spend, so campaigns show their return.
 - Visits to leave out: a payment page of the shop's own that shows up as a referrer. Product or variant ids in the query string (`sku`, `variant_id`) are kept only when added to the URL parameters; without them such pages count as one.
 
@@ -35,7 +35,7 @@ The question: which marketing brings leads that become paying customers weeks la
 - Conversions: the lead (a request, a form, a call) and the booking. What happens to a lead afterwards (qualified, won, lost) is a pipeline (mirafive-funnels), fed by the CRM's events (mirafive-track).
 - `revenueInherits` on for every result that is paid later. Check that it is on for the conversion the invoice follows.
 - Lookback: lengthen it when the sale takes longer than the lookback covers. It reaches up to a year.
-- Model: W-shaped or first touch are the usual choices, since the visit that opened the journey matters as much as the last one. Show the comparison first.
+- Model: when the first visit lies well before the lead (`get_journeys` has the days to convert), show the comparison (`get_attribution` with `models: true`) and let the person decide whether a model that also credits the visit that opened the journey (first touch, W-shaped) describes their sales better than the project's model.
 - A recent period's revenue is still being paid (the note `paid-later`): steer alerts by conversions and the cost per conversion, not by revenue.
 - A lead that turned out to be spam, a duplicate or a test: `retract_event` withdraws it, after the person confirms.
 

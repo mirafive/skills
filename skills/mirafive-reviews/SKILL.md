@@ -27,10 +27,11 @@ write.
 1. **The project.** `list_projects` once: its goal decides the report's main number, revenue for a
    shop or a subscription business, conversions and what one cost for a lead business or a
    publisher. Lead the report with it, and rank rows by it.
-2. **Tracking before marketing.** `get_data_quality` over the report's period comes before any
-   explanation. A source that went quiet, a connector that stopped, or a falling share of revenue
-   credited to a visit can make the whole change on its own: then that is the headline, at the top
-   and never in a footnote, and no channel is blamed for it.
+2. **Tracking before marketing.** The data checks for the report's period come before any
+   explanation: the briefing's own where the steps start from `get_briefing`, else
+   `get_data_quality`. A source that went quiet, a connector that stopped, or a falling share of
+   revenue credited to a visit can make the whole change on its own: then that is the headline, at
+   the top and never in a footnote, and no channel is blamed for it.
 3. **Is there a change to explain?** Read the key numbers' answer for these before writing one:
    - `notComparable` with `paid_later`: the period is too young to be paid. The report has no
      revenue change and no ROAS verdict. Say that its revenue is still being paid and about how
@@ -41,9 +42,9 @@ write.
      driver and no "new". Say since when it is tracked.
    - `previousAsOf`: the earlier period's revenue is counted at the same point of its life. Call
      the comparison "at the same point".
-   - `expectedValue`: what this period's open cases may still bring. The earlier period's amount
-     is lower by design (its cases had longer to pay or be lost): leave it out, and write no
-     change and no "the pipeline grew" from it.
+   - `expectedValue` (in a briefing, `expected`): what this period's open cases may still bring.
+     The earlier period's amount is lower by design (its cases had longer to pay or be lost):
+     leave it out, and write no change and no "the pipeline grew" from it.
    - a note that the period is not credited yet: wait a few minutes and ask again before ranking
      channels.
 

@@ -20,7 +20,8 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
 2. **Trust.** `get_data_quality` for the period in question, once per project and conversation,
    before a number carries a decision: a budget, a report that is passed on, a comparison someone
    acts on. Put every `warn` and `fail` next to the numbers it limits, with its fix. A glance ("how
-   is today going?") goes without it.
+   is today going?") goes without it. A `get_briefing` for the same period carries these checks
+   already: after one, do not ask again.
 3. **One report.** Take it from the map. Most questions are one call; where the map names a file,
    read the file first. Ask for the period the person named; without one, keep the tool's default
    and say which period the answer covers. Break down further only when the first answer raises
@@ -35,7 +36,8 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
 | --- | --- |
 | How is it going (today, yesterday, this week), with no number named? | The daily check: read [references/daily-check.md](references/daily-check.md) and follow it |
 | The same for several projects (an agency's clients, a group's shops) | Read [references/several-projects.md](references/several-projects.md) and follow it |
-| The key numbers of a period against the period before | `get_overview` |
+| How is the project doing over a period (a week, a month), what stands out? | `get_briefing`: the key numbers, the top channels, campaigns and landing pages, what moved the main number, findings and the data checks in one answer |
+| The key numbers of a period against the period before, and nothing else | `get_overview` |
 | Who is on the site right now? | `get_live` |
 | Which channels, sources or campaigns bring visitors, conversions, revenue? The conversion rate or cost per conversion of each? | `query_metrics` by `channel`, `source` or `campaign` |
 | The same by country, device, landing page, UTM tag, referrer or event | `query_metrics` by that dimension, or with it as a filter |
@@ -67,7 +69,9 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
   also when the person said "revenue". An ad platform's own numbers are not revenue either
   (`money-names`, `expected-value`, `platform-numbers`).
 - **Only numbers a tool returned.** A difference or a share worked out from them is fine when it is
-  marked as worked out. No estimate, projection, benchmark or typical figure.
+  marked as worked out. No estimate, projection, benchmark or typical figure. A finding of a
+  briefing is such a number: give it with its own numbers and what it is compared against, and
+  add no cause it does not state.
 - **Rates and sums as given.** Use the conversion rate the answer carries and never work one out
   from conversions and sessions; visitors of rows do not add up to the total (`conversion-rate`,
   `visitors-per-row`).

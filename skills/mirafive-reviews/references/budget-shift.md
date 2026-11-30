@@ -37,7 +37,8 @@ under what the recommendation rests on.
 - Strong under first touch, weak under last non-direct: it opens demand that other campaigns
   close. Cutting it shows up later, in their numbers.
 - Strong only under last touch or last non-direct (retargeting, a brand search campaign): it
-  closes demand that others opened. More budget there rarely buys more of it.
+  closes demand that others opened. Whether more budget there buys more is not in the credit:
+  that is a step to test, not a result.
 - A row with an empty `value` is traffic without a campaign, not a campaign.
 
 ## Sorting the campaigns
