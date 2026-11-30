@@ -8,10 +8,13 @@ It also adds the skills below. A skill is a folder of instructions for one job, 
 
 | Skill | What it does |
 | --- | --- |
+| `mirafive-analyze` | Answers questions about a business's marketing numbers from MIRA FIVE through its MCP tools. |
 | `mirafive-campaign-links` | Makes campaign links whose visits MIRA FIVE can join to ad spend and put in the right channel. |
 | `mirafive-configure` | Sets up what a MIRA FIVE project counts. |
 | `mirafive-funnels` | Builds and reads funnels in MIRA FIVE. |
+| `mirafive-reviews` | Writes the recurring marketing reports from MIRA FIVE through its MCP tools, each with fixed steps and a fixed shape. |
 | `mirafive-segments` | Builds groups of people in MIRA FIVE from rules and uses them as a filter. |
+| `mirafive-sessions` | Finds where visitors struggle on a website or in a checkout and what that costs, from MIRA FIVE through its MCP tools. |
 
 ## Install
 
