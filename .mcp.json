@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mira-five": {
+      "type": "http",
+      "url": "https://app.mirafive.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "mirafive",
+  "owner": {
+    "name": "Cloo GmbH",
+    "url": "https://mirafive.io"
+  },
+  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics.",
+  "plugins": [
+    {
+      "name": "mirafive",
+      "source": "./",
+      "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics."
+    }
+  ]
+}

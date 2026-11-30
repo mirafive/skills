@@ -1,0 +1,29 @@
+{
+  "name": "mirafive",
+  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics.",
+  "author": {
+    "name": "Cloo GmbH",
+    "url": "https://mirafive.io"
+  },
+  "homepage": "https://mirafive.io",
+  "repository": "https://github.com/mirafive/skills",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "attribution",
+    "marketing",
+    "revenue",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MIRA FIVE",
+    "shortDescription": "Revenue attribution and analytics",
+    "longDescription": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics.",
+    "developerName": "Cloo GmbH",
+    "category": "Productivity",
+    "websiteURL": "https://mirafive.io",
+    "privacyPolicyURL": "https://mirafive.io/privacy/",
+    "termsOfServiceURL": "https://mirafive.io/terms/"
+  }
+}
