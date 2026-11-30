@@ -4,12 +4,12 @@
     "name": "Cloo GmbH",
     "url": "https://mirafive.io"
   },
-  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics.",
+  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics, with skills that teach an assistant its jobs.",
   "plugins": [
     {
       "name": "mirafive",
       "source": "./",
-      "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics."
+      "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics, with skills that teach an assistant its jobs."
     }
   ]
 }

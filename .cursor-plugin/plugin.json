@@ -1,7 +1,7 @@
 {
   "name": "mirafive",
   "displayName": "MIRA FIVE",
-  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics.",
+  "description": "MIRA FIVE for AI assistants: the MCP server for revenue attribution and analytics, with skills that teach an assistant its jobs.",
   "author": {
     "name": "Cloo GmbH"
   },
@@ -15,5 +15,6 @@
     "revenue",
     "mcp"
   ],
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }

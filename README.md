@@ -1,6 +1,17 @@
-# MIRA FIVE for AI assistants
+# MIRA FIVE skills
 
 [MIRA FIVE](https://mirafive.io) shows which marketing makes money. This repository connects your AI assistant to it: one install adds the MIRA FIVE MCP server (`https://app.mirafive.io/mcp`), so the assistant can read your reports and, where you allow it, change your setup.
+
+It also adds the skills below. A skill is a folder of instructions for one job, which the assistant loads only when your request calls for it: what to check first, which tool answers which question, and when to ask you.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `mirafive-campaign-links` | Makes campaign links whose visits MIRA FIVE can join to ad spend and put in the right channel. |
+| `mirafive-configure` | Sets up what a MIRA FIVE project counts. |
+| `mirafive-funnels` | Builds and reads funnels in MIRA FIVE. |
+| `mirafive-segments` | Builds groups of people in MIRA FIVE from rules and uses them as a filter. |
 
 ## Install
 
@@ -25,6 +36,13 @@
 ### Claude (claude.ai and the desktop app)
 
 1. [Add MIRA FIVE as a connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=MIRA%20FIVE&connectorUrl=https%3A%2F%2Fapp.mirafive.io%2Fmcp) and sign in.
+2. Download the ZIP of each skill you want from [`zip/`](zip).
+3. Open **Customize**, then **Skills**, and upload each ZIP.
+
+### Other assistants
+
+1. Run `npx skills add mirafive/skills` and pick the skills and your assistant.
+2. Add the MCP server `https://app.mirafive.io/mcp` in your assistant's settings and sign in to MIRA FIVE.
 
 ## Access
 
