@@ -9,11 +9,9 @@ These are the steps of the `weekly_marketing_review` prompt with its defaults. W
 Write the weekly marketing review for a MIRA FIVE project (call list_projects first and ask which one if there are several).
 
 Steps:
-1. get_data_quality with range {"preset":"7d"}: note every warn or fail, because it limits the numbers below.
-2. get_overview with range {"preset":"7d"} and compare "previous": visitors, sessions, conversions, revenue, bounce rate, consent coverage.
-3. query_metrics with dimension "channel", range 7d, orderBy "revenue" (or "conversions" when revenue is 0), with the comparison.
-4. query_metrics with dimension "campaign", same period and order, limit 15.
-5. get_pages with view "landing", range 7d.
+1. get_briefing with range {"preset":"7d"}: the key numbers against the week before, the top channels, campaigns and landing pages, the channels that moved the main number, the findings and every data check that warns or fails, which limits the numbers below.
+2. query_metrics with dimension "campaign", range 7d, orderBy the briefing's leading number, limit 15: the campaigns past its top five.
+3. get_pages with view "landing", range 7d, when a landing page needs more than the briefing shows.
 
 Then write:
 - three headline numbers with their change against the previous 7 days;
