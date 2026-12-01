@@ -14,7 +14,7 @@ Steps:
 3. get_event_schema with range {"preset":"7d"}: which events arrive, whether $pageview is there, whether revenue events ($revenue) come from a server.
 4. list_conversions: are conversions defined, do their events actually arrive, and which frequent events (candidates) look like results that should count (a sign-up, a booking, a purchase)? If the project has no goal yet (list_projects) and no conversions, ask what it is for (shop, saas, leads, content) and set it with update_project: it switches on the arrived events that fit and names them.
 5. get_overview with range 7d: consent coverage and whether conversions and revenue are above 0.
-6. query_metrics with dimension "hostname", then with dimension "referrer_domain": hostnames that are not the project's domains (staging, previews) and referrals from the project's own domains or a payment provider (missing referral exclusions: get_traffic_settings lists the project's own, mira://projects/{projectId}/channel-rules the defaults).
+6. query_metrics with dimensions ["hostname"], then ["referrer_domain"]: hostnames that are not the project's domains (staging, previews) and referrals from the project's own domains or a payment provider (missing referral exclusions: get_traffic_settings lists the project's own, mira://projects/{projectId}/channel-rules the defaults).
 
 Then give a checklist: each item passed, warning or failed, with the evidence and the fix. Put failures first.
 Offer to apply the fixes you can make (create_conversion, update_traffic_settings for a missing referral exclusion, update_project for a missing domain). Make a change only after the person agrees; changes need the write permission.

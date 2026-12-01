@@ -12,10 +12,10 @@ Audit the UTM tagging of a MIRA FIVE project (call list_projects first and ask w
 Steps:
 1. get_data_quality with range {"preset":"28d"}: its untagged_ads and spend_join checks list the ads whose links carry no id.
 2. Read the resource mira://projects/{projectId}/channel-rules to know which utm_medium values and click ids MIRA understands.
-3. query_metrics with dimension "channel", orderBy "visitors", limit 50.
-4. For each paid channel (paid_search, paid_social, paid_other, display, video): query_metrics with dimension "campaign" and the filter channel = that channel. A row with an empty value is traffic without utm_campaign.
-5. query_metrics with dimension "utm_source", then "utm_medium", limit 50: look for the same source or medium in different spellings (Facebook, facebook, fb) and for mediums the channel rules do not map.
-6. query_metrics with dimension "referrer_domain" and the filter channel = referral: look for ad platforms or newsletters landing as referrals because their links are untagged.
+3. query_metrics with dimensions ["channel"], orderBy "visitors", limit 50.
+4. query_metrics with dimensions ["channel", "campaign"], the filter channel = the paid channels (paid_search, paid_social, paid_other, display, video), limit 50. A row with an empty campaign is traffic without utm_campaign.
+5. query_metrics with dimensions ["utm_source"], then ["utm_medium"], limit 50: look for the same source or medium in different spellings (Facebook, facebook, fb) and for mediums the channel rules do not map.
+6. query_metrics with dimensions ["referrer_domain"] and the filter channel = referral: look for ad platforms or newsletters landing as referrals because their links are untagged.
 
 Then list the issues as a table: issue, example values, visitors and sessions affected, conversions or revenue affected, the fix (the exact UTM parameters to use). Sort by visitors affected. End with a short tagging convention for this project.
 

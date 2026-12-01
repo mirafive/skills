@@ -41,6 +41,8 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
 | Who is on the site right now? | `get_live` |
 | Which channels, sources or campaigns bring visitors, conversions, revenue? The conversion rate or cost per conversion of each? | `query_metrics` by `channel`, `source` or `campaign` |
 | The same by country, device, landing page, UTM tag, referrer or event | `query_metrics` by that dimension, or with it as a filter |
+| Two things at once (channel and device, campaign and landing page) or over time | `query_metrics` with two `dimensions`, or a `grain` of day, week or month |
+| By a property of the events (a plan, a product category, a form) | `query_metrics` by `property:<key>` with a key from `get_event_schema`, or with it as a filter |
 | Which pages make money, where do visits start and end? | `get_pages` |
 | How much of the revenue could be credited to a visit at all, and why not the rest? | `get_attribution` (its coverage), `get_consent_coverage` day by day |
 | Would another attribution model tell a different story? | `get_attribution` with `models: true` |

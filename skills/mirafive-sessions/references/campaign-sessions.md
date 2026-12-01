@@ -11,7 +11,7 @@ These are the steps of the `campaign_sessions` prompt with its defaults. Where t
 Describe what visits from the campaign with the most visits do on a MIRA FIVE project (call list_projects first and ask which one if there are several) over 28d.
 
 Steps:
-1. query_metrics with dimension "campaign", range {"preset":"28d"}, orderBy "visitors": the campaign's exact value as reports name it (take the first paid one), its visitors, conversions, conversion rate, revenue, spend and ROAS where spend is known. get_overview with the same range gives the whole project's conversion rate to compare.
+1. query_metrics with dimensions ["campaign"], range {"preset":"28d"}, orderBy "visitors": the campaign's exact value as reports name it (take the first paid one), its visitors, conversions, conversion rate, revenue, spend and ROAS where spend is known. get_overview with the same range gives the whole project's conversion rate to compare.
 2. list_sessions with campaign set to that value, limit 50: total is its sessions; again with converted true for how many converted. From the rows: landing and exit pages, pages and seconds per visit, devices, the signals they hit.
 3. list_sessions with the campaign and has [{"event":"$pageview","page":P}] for the key pages you saw (product, cart, checkout, sign-up): how far its visits get, as counts.
 4. get_friction_cost with range "28d" and by "campaign": how often friction hit the campaign's visits against the others'; then list_sessions with the campaign and has [{"event":S,"page":P}] for that friction point to count its visits that hit it.

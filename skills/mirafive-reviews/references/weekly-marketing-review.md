@@ -10,7 +10,7 @@ Write the weekly marketing review for a MIRA FIVE project (call list_projects fi
 
 Steps:
 1. get_briefing with range {"preset":"7d"}: the key numbers against the week before, the top channels, campaigns and landing pages, the channels that moved the main number, the findings and every data check that warns or fails, which limits the numbers below.
-2. query_metrics with dimension "campaign", range 7d, orderBy the briefing's leading number, limit 15: the campaigns past its top five.
+2. query_metrics with dimensions ["campaign"], range 7d, orderBy the briefing's leading number, limit 15: the campaigns past its top five.
 3. get_pages with view "landing", range 7d, when a landing page needs more than the briefing shows.
 
 Then write:

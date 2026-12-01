@@ -12,7 +12,7 @@ Explain why revenue changed for a MIRA FIVE project (call list_projects first an
 Steps:
 1. get_briefing with range {"preset":"28d"}. Note revenue, conversions and visitors with their change, and the findings. If revenue is 0 in both periods, say so and stop.
 2. Read its data checks that warn or fail: a quiet source, a failing connector or a drop in attributed revenue can explain a change on its own. Check this before blaming marketing.
-3. query_metrics with orderBy "revenue" and the comparison for each dimension: "channel", "campaign", "landing_page", "country", "device_type". For each row compute the change (revenue minus previous revenue) and its share of the total change.
+3. query_metrics with orderBy "revenue" and the comparison, once for each of the dimensions ["channel"], ["campaign"], ["landing_page"], ["country"], ["device_type"]. For each row compute the change (revenue minus previous revenue) and its share of the total change.
 4. Split the total change into volume (more or fewer conversions) and value (revenue per conversion).
 5. Compare unattributed revenue between the periods: a change there is a tracking question, not a marketing one.
 
