@@ -18,8 +18,9 @@ The server's address is `https://app.mirafive.io/mcp` (Streamable HTTP, sign-in 
 
 The dashboard has the same steps with one-press links on the project's AI assistants page.
 
-On the screen that asks what to allow, the person picks the organization and the projects, and
-ticks "Changes settings" if you should create the source. Most clients list the new tools only
+On the screen that asks what to allow, the person picks the organizations and, in each, every
+project (new ones too) or the ones they choose, and ticks "Changes settings" if you should create
+the source. Most clients list the new tools only
 after a reconnect or in a new session: check with `list_projects` before you go on.
 
 ## When a tool is missing or refuses
