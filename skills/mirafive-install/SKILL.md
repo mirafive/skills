@@ -60,7 +60,10 @@ Look for MIRA FIVE's tools in your tool list (the server is usually named `mira-
 
 **It answers:**
 
-1. Pick the project. With several, ask which one; never guess between two businesses.
+1. Pick the project. With several, ask which one; never guess between two businesses. None is
+   this business's: ask the person, then `create_project` with its name, the site's production
+   address as `domain`, and its currency and time zone. Its `website` is the source to use, with
+   the script tag in `website.install`; go on at step 4.
 2. `get_source_health` lists the project's sources. A website source that is this site's, or one
    that has no address and no events yet (a new project comes with one), is the one to use: a
    second source for the same site would split its numbers. `update_source` with the site's

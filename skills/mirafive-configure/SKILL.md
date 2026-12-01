@@ -68,6 +68,8 @@ Every one of them moves credited numbers, so change one at a time and for a reas
 
 `connect_connector` answers with the dashboard link and the steps. The person connects there; `canConnect` false means an owner or admin has to. A key, a secret or a sign-in never passes through this conversation: do not ask for one, and when the person pastes one, do not use it and tell them to replace it at the provider, since it has now left their hands. Afterwards `get_source_health` shows whether the import runs.
 
+After an ad platform's sign-in, `connect_connector` shows the connection waiting for its accounts (`offered`). Ask which accounts belong to this project, one business each, then `update_connector` with their ids. Its `conversionAction` is the platform's own count shown next to MIRA's: propose the action that matches the project's main conversion from `actionTypes` and set it once the person agrees. Disconnect (`disconnect_connector`) only when the person asks: syncing stops and connecting again needs the dashboard.
+
 A Shopify store's tracking (theme and checkout) is mirafive-install.
 
 ## Alerts, notes, mails
