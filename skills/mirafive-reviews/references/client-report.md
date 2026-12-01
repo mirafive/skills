@@ -22,8 +22,8 @@ project per report; for a look across all clients use the skill `mirafive-analyz
 7. **By the kind of business:**
    - a subscription business: `get_revenue` with `view: "mrr"` for MRR and its movements;
    - a lead business with a pipeline (`list_funnels`): `get_funnel_report` for how the period's
-     leads moved through the stages. What open cases may still bring is "Expected from open cases"
-     and never revenue.
+     leads moved through the stages. What the period's cases are worth is the "Pipeline value"
+     (`get_overview`), and never revenue: only its paid part is money.
 8. **What happened in the period.** `list_annotations` for what the team noted (a launch, a price
    change), `list_changes` for the weeks that stood out.
 

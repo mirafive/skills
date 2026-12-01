@@ -72,9 +72,9 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
   model, with its lookback where the answer names it.
 - **Money by its name.** The revenue number's `label` is what to call it: "Revenue" or "Revenue
   from conversions", money that was paid either way. Payments received (the ledger's amount, what
-  came in during the period) and the expected value of open cases are other amounts: name them so,
-  also when the person said "revenue". An ad platform's own numbers are not revenue either
-  (`money-names`, `expected-value`, `platform-numbers`).
+  came in during the period) and the pipeline value (what the period's cases are worth) are other
+  amounts: name them so, also when the person said "revenue". An ad platform's own numbers are not
+  revenue either (`money-names`, `pipeline-value`, `platform-numbers`).
 - **Only numbers a tool returned.** A difference or a share worked out from them is fine when it is
   marked as worked out. No estimate, projection, benchmark or typical figure. A finding of a
   briefing is such a number: give it with its own numbers and what it is compared against, and
@@ -109,7 +109,7 @@ An answer's `glossary` names the notes behind it. These change what may be said:
 | note `overview-not-credited` or `not-credited-yet` | Credit for the period is not written yet; it follows within minutes. Hold back ROAS, credited revenue and channel rankings, give what does not depend on credit, and ask again once, a few minutes later. |
 | `attribution.credit` is `last_visit` (note `last-visit`) | Under this filter the rows are credited to the person's last visit, not under the project's model. Say so, and keep them apart from model rows. |
 | an ad platform's numbers beside MIRA FIVE's (note `platform-numbers`) | The gap is expected. Report both with whose they are; never add or average them. |
-| `expectedValue` with an earlier amount | The earlier period's cases have had longer to pay or be lost, so less of them is still open: its amount is lower by design. Give this period's amount and its open cases and leave the earlier amount out: no rise, no "the pipeline grew". |
+| `pipelineValue` | Paid money plus the open cases' expected value, on the days the cases began; lost and quiet cases count 0. `previous` counts the earlier cases as they stood at the same point of their life, so its change is fair. Its past days still change until their cases pay or are lost: say so for a young period. Only its `paid` part is money. |
 | `standout` on a row | A hint about a small row: worth a test, not a budget. |
 
 For any other id, `mira://glossary` has the text.

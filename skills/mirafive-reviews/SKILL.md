@@ -42,9 +42,10 @@ write.
      driver and no "new". Say since when it is tracked.
    - `previousAsOf`: the earlier period's revenue is counted at the same point of its life. Call
      the comparison "at the same point".
-   - `expectedValue` (in a briefing, `expected`): what this period's open cases may still bring.
-     The earlier period's amount is lower by design (its cases had longer to pay or be lost):
-     leave it out, and write no change and no "the pipeline grew" from it.
+   - `pipelineValue` (in a briefing, the number `pipeline_value`): what this period's cases are
+     worth, paid money plus the open cases' expected value; its `open` part is what they may still
+     bring. Its earlier value counts those cases at the same point of their life, so the change is
+     fair; past days still change until their cases close. Only its `paid` part is money.
    - a note that the period is not credited yet: wait a few minutes and ask again before ranking
      channels.
 

@@ -67,7 +67,7 @@ A case is open until it is won (it reached the last stage) or lost.
 - **Quiet cases in bulk:**
   1. `list_cases` without `userId`: how many, their expected value, the longest quiet.
   2. Tell the person the count and the value, and ask for the one reason all of them get.
-  3. `mark_quiet_cases_lost` with `expected` set to that count. Lost counts and the expected value of past days change, so the person confirms. When the count moved meanwhile, nothing is marked: list again.
+  3. `mark_quiet_cases_lost` with `expected` set to that count. Lost counts and the pipeline value of past days change, so the person confirms. When the count moved meanwhile, nothing is marked: list again.
   4. One call closes the longest quiet first, up to a limit. More than that takes another call, with its own confirmation.
   5. Say how it is undone: `undo_quiet_cases_lost` takes back the latest batch as a whole for 24 hours (confirmed). Later, cases come back one by one with `reopen_case`.
 - Many quiet cases can also mean `quietAfterDays` is shorter than this business's sales take. Raise that with the person before closing cases that are only slow.
@@ -103,7 +103,7 @@ State the period, the model and the funnel's name with every number.
 | `update_funnel` | The report counts every past period again | yes, for a funnel that exists |
 | `delete_funnel` | The funnel and its marks by hand go | yes |
 | `mark_case_lost`, `reopen_case` | One case | the tool does not ask: ask the person about that case |
-| `mark_quiet_cases_lost`, `undo_quiet_cases_lost` | Lost counts and the expected value of past days | yes |
+| `mark_quiet_cases_lost`, `undo_quiet_cases_lost` | Lost counts and the pipeline value of past days | yes |
 
 ## Confirming
 
