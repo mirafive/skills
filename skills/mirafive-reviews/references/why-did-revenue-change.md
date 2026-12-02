@@ -1,6 +1,6 @@
 # Why did revenue change?
 
-Breaks the change in net revenue between a period and the one before into its drivers: channels and campaigns under the project's model, the weeks it moved in and the notes beside them, refunds, and volume against value per order.
+Breaks the change in revenue between a period and the one before into its drivers in one call: channels, campaigns, landing pages, countries and devices under the project's model, volume against value per order, the spend and the notes beside it; then refunds from the ledger.
 
 These are the steps of the `why_did_revenue_change` prompt with its defaults. Where the person gave one of these, use it instead:
 
@@ -10,15 +10,12 @@ These are the steps of the `why_did_revenue_change` prompt with its defaults. Wh
 Explain why revenue changed for a MIRA FIVE project (call list_projects first and ask which one if there are several), comparing 28d with the period before.
 
 Steps:
-1. get_revenue with range {"preset":"28d"}: gross, refunds and disputes, net revenue and orders against the period before, on the payment day. If net revenue is 0 in both periods, say so and stop.
-2. get_attribution with the same range, dimension "channel" and metric "revenue". Take the attribution model (model.id) and the lookback (lookbackDays) from its answer and name both with every credited number. For each row compute the change (revenue minus previous revenue) and its share of the total change. Its revenue counts on the project's revenue day, so its total can differ from get_revenue's: say which one a number is.
-3. For the one or two channels that carry most of the change: get_attribution with dimension "campaign" and a filter on that channel.
-4. Compare unattributed revenue and the coverage between the periods: a change there is a tracking question, not a marketing one.
-5. list_changes with the same range: the weeks the number moved in and the channels that moved it.
-6. list_annotations with the same range: notes (a campaign started, a price changed, a source began sending) in those weeks.
-7. Split the change in net revenue into volume (orders), value per order, and refunds and disputes.
+1. list_changes with drivers: true, metric "revenue" and range {"preset":"28d"}: the change, and per split (channel, campaign, landing page, country, device) the drivers with their delta and share, the other rows and what no row carries, which add up to the change; volume against value (more orders or conversions against a higher value per order or conversion); the spend and the campaigns whose spend moved; the notes of both periods. Name the attribution model with every credited number. If it has notComparable, say why and stop.
+2. For the channel that carries most of the change: list_changes with drivers: true, the same range and metric, and within {"dimension":"channel","value":<its key>}: its campaigns, landing pages, countries and devices.
+3. Read each split's unattributed part: a change there is a tracking question, not a marketing one.
+4. get_revenue with the same range: gross, refunds and disputes, net revenue and orders on the payment day. Revenue in step 1 counts on the project's revenue day, so the totals can differ: say which one a number is.
 
-Then answer in this order: the change in one sentence; the two or three drivers that explain most of it, with numbers; what is noise or tracking; what to check or do next.
+Then answer in this order: the change in one sentence; the two or three drivers that explain most of it, with numbers and their share; volume or value; what is noise or tracking; what to check or do next.
 
 Rules for the answer:
 - Name the period, the time zone, the currency and the attribution model and its lookback (the tools name them) with the numbers.
