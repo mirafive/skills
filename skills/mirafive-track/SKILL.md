@@ -1,6 +1,6 @@
 ---
 name: mirafive-track
-description: Adds tracking calls to code that already has the MIRA FIVE SDK. Covers custom events and their names, identify with the app's own user id, groups for B2B accounts, revenue sent from the server in minor units with a currency, stable ids so that nothing counts twice (entryId, eventIdFor), passing the visitor's anonymousId to the server so a purchase joins its visit, events that start no visit, and withdrawing an event. Use before writing any code that sends an event, a user or money to MIRA FIVE (mirafive), for example when the person wants a sign-up, lead, booking, order, purchase, subscription payment or refund to show up there, wants to track or measure something people do, or wants users identified. Use mirafive-install first when the SDK is not in the codebase, mirafive-configure to make an event count as a conversion or to connect Stripe or Shopify, and mirafive-debug-tracking when events that are sent do not arrive or count twice.
+description: Adds tracking calls to code that already has the MIRA FIVE SDK. Covers custom events and their names, identify with the app's own user id, groups for B2B accounts, revenue sent from the server in minor units with a currency, stable ids so that nothing counts twice (entryId, eventIdFor), passing the visitor's anonymousId to the server so a purchase joins its visit, events that start no visit, survey answers ("How did you hear about us?"), and withdrawing an event. Use before writing any code that sends an event, a user or money to MIRA FIVE (mirafive), for example when the person wants a sign-up, lead, booking, order, purchase, subscription payment or refund to show up there, wants to track or measure something people do, or wants users identified. Use mirafive-install first when the SDK is not in the codebase, mirafive-configure to make an event count as a conversion or to connect Stripe or Shopify, and mirafive-debug-tracking when events that are sent do not arrive or count twice.
 license: MIT
 ---
 
@@ -71,6 +71,10 @@ For every event you add:
 
 Examples for a SaaS product, a shop, a lead business and an agency:
 [references/examples.md](references/examples.md).
+
+**Asking "How did you hear about us?"** is the business's own form question, sent as a survey
+answer: where to ask, the options, and how a later answer names its order are in
+[references/survey.md](references/survey.md).
 
 ## 4. What code cannot do
 
