@@ -49,7 +49,7 @@ is missing (the person connects this assistant in MIRA FIVE, under AI assistants
 | Two things at once (channel and device, campaign and landing page) or over time | `query_metrics` with two `dimensions`, or a `grain` of day, week or month |
 | By a property of the events (a plan, a product category, a form) | `query_metrics` by `property:<key>` with a key from `get_event_schema`, or with it as a filter |
 | Which pages make money, where do visits start and end? | `get_pages` |
-| How much of the revenue could be credited to a visit at all, and why not the rest? | `get_attribution` (its coverage), `get_consent_coverage` day by day |
+| How much of the revenue could be credited to a visit at all, and why not the rest? | `get_attribution` (its coverage), `get_consent_coverage` by week (`days: true` by day) |
 | Would another attribution model tell a different story? | `get_attribution` with `models: true` |
 | What did the ads cost, down to the ad set and ad, and what does the ad platform claim? | `get_ad_spend` ([references/campaigns-and-spend.md](references/campaigns-and-spend.md)) |
 | What money came in, with refunds? (payments received, by the day they came in) | `get_revenue` |

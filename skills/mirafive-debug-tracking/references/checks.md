@@ -110,7 +110,7 @@ visitors choose. Test it: make a visit, accept the banner, and read your visit's
 - **A server event** carries the consent the code passes. A fact only the server knows keeps the
   default; an event that describes what a visitor did passes what the banner recorded.
 
-`get_consent_coverage` shows the share day by day: a drop on one day points at a release.
+`get_consent_coverage` shows the share by week and lists the days that fell clearly under it in `lowDays` (`days: true` for every day): a drop on one day points at a release.
 
 ## `bots`: visits left out
 
