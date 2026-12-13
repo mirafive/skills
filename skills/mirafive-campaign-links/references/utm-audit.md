@@ -1,27 +1,22 @@
-# UTM audit
+# Audit campaign tagging
 
-Finds traffic that is missing UTM tags or carries inconsistent ones: paid clicks without a campaign, mixed spellings of sources and mediums, mediums the channel rules do not know.
+1. Confirm a project, date range and time zone. Use 28 days if the person left the
+   period open and say so. Read `get_data_quality` for `spend_join`, `untagged_ads`,
+   `connectors`, `currency` and `spend_drift`.
+2. Use `query_breakdown` by `channel` and examine the actual paid channels. Run a
+   breakdown by `campaign` with a channel filter for each channel in question. Inspect
+   missing campaign values and truncated tables. Use paging for complete counts.
+3. Compare `utm_source` and `utm_medium` in separate breakdowns. Look for duplicate
+   spellings, empty values, unresolved macros and paid traffic tagged as organic. Check
+   `get_project` for a custom rule that explains a difference.
+4. Use `get_ad_spend` at campaign level. Narrow ad sets or ads with `campaignId`.
+   Compare the same provider account and project dates. Inspect the destination of the
+   ads with spend and no observed match. Missing consent, a redirect or unavailable
+   tracking may leave the relationship unknown.
+5. For a sample visit confirm where the browser lands and what the project stored.
+   Where a link can be corrected, preserve its working platform and analytics parameters.
+   For existing history, explain separately what a channel rule could change.
 
-These are the steps of the `utm_audit` prompt with its defaults. Where the person gave one of these, use it instead:
-
-- `projectId`: The project id from list_projects. Leave empty to pick one with list_projects first.
-- `period`: A period preset: 7d, 28d, 90d, mtd, last_month or 12m
-
-Audit the UTM tagging of a MIRA FIVE project (call list_projects first and ask which one if there are several) over 28d.
-
-Steps:
-1. get_data_quality with range {"preset":"28d"}: its untagged_ads and spend_join checks list the ads whose links carry no id.
-2. Read the resource mira://projects/{projectId}/channel-rules to know which utm_medium values and click ids MIRA understands.
-3. query_metrics with dimensions ["channel"], orderBy "visitors", limit 50.
-4. query_metrics with dimensions ["channel", "campaign"], the filter channel = the paid channels (paid_search, paid_social, paid_other, display, video), limit 50. A row with an empty campaign is traffic without utm_campaign.
-5. query_metrics with dimensions ["utm_source"], then ["utm_medium"], limit 50: look for the same source or medium in different spellings (Facebook, facebook, fb) and for mediums the channel rules do not map.
-6. query_metrics with dimensions ["referrer_domain"] and the filter channel = referral: look for ad platforms or newsletters landing as referrals because their links are untagged.
-
-Then list the issues as a table: issue, example values, visitors and sessions affected, conversions or revenue affected, the fix (the exact UTM parameters to use). Sort by visitors affected. End with a short tagging convention for this project.
-
-Rules for the answer:
-- Name the period, the time zone, the currency and the attribution model and its lookback (the tools name them) with the numbers.
-- Use MIRA's words (resource mira://glossary). Revenue is money from servers and connectors; conversion values are estimates, never revenue.
-- Say how fresh the data is and how much consent coverage limits it, when that matters.
-- Mention unattributed revenue and truncated results instead of hiding them.
-- Do not invent numbers. If a tool cannot answer, say so.
+List the affected campaign, evidence, proposed repair, person responsible and a test for
+the next click. Keep reported cost separate from revenue and estimated conversion value.
+A missing spend match leaves return on that spend uncertain.

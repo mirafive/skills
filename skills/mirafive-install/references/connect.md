@@ -27,12 +27,10 @@ after a reconnect or in a new session: check with `list_projects` before you go 
 
 Pass the tool's own sentence on to the person; it says what to change. The usual cases:
 
-- **`create_source` is not in your list.** The connection reads only. Changing needs the
-  organization to allow it (Settings, AI assistants, Organization rules, "Allow changes by AI
-  assistants", set by an owner or admin; on the Free plan assistants read only), the person to
-  tick "Changes settings" when connecting, and the "Set up projects" tools to be on for the
-  connection (Settings, AI assistants).
-- **It refuses because of the person's role.** Sources are created by owners and admins.
+- **`create_source` is missing.** Check the connection's write grant, `setup` toolset,
+  paid plan and organization policy. Use the manual setup when writes are unavailable.
+- **The role cannot perform the action.** Respect the refusal. A project member can
+  add a collection source with write access. An owner or admin connects a platform.
 - **`list_projects` is empty.** The connection covers no project yet: the person adds one to it in
   Settings, AI assistants, or creates the project in the dashboard first.
 
@@ -40,8 +38,9 @@ None of these blocks the install. Go on by hand and come back to the tools for t
 
 ## By hand
 
-1. The person opens the project in the dashboard, Sources, "Add website", and enters the site's
-   production address.
+1. Open Sources in the intended project. Reuse the storefront source, or add one with the
+   shop's production address if none exists. A Shopify store connects through its Shopify
+   source instead.
 2. The dashboard shows the script tag and the npm setup with the public key in them. The person
    pastes the public key (`mira_pk_…`) into the conversation, and the host if the setup shows one.
    The key is public: this is fine.

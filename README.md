@@ -8,16 +8,16 @@ It also adds the skills below. A skill is a folder of instructions for one job, 
 
 | Skill | What it does |
 | --- | --- |
-| `mirafive-analyze` | Answers questions about a business's marketing numbers from MIRA FIVE through its MCP tools. |
-| `mirafive-campaign-links` | Makes campaign links whose visits MIRA FIVE can join to ad spend and put in the right channel. |
-| `mirafive-configure` | Sets up what a MIRA FIVE project counts. |
-| `mirafive-debug-tracking` | Finds out why MIRA FIVE tracking is wrong and names the fix. |
-| `mirafive-funnels` | Builds and reads funnels in MIRA FIVE. |
-| `mirafive-install` | Installs MIRA FIVE in a codebase, from nothing to the first verified event. |
-| `mirafive-reviews` | Writes the recurring marketing reports from MIRA FIVE through its MCP tools, each with fixed steps and a fixed shape. |
-| `mirafive-segments` | Builds groups of people in MIRA FIVE from rules and uses them as a filter. |
-| `mirafive-sessions` | Finds where visitors struggle on a website or in a checkout and what that costs, from MIRA FIVE through its MCP tools. |
-| `mirafive-track` | Adds tracking calls to code that already has the MIRA FIVE SDK. |
+| `mirafive-analyze` | Answers a shop's marketing and revenue questions with MIRA FIVE reports. |
+| `mirafive-campaign-links` | Builds and audits campaign URLs for MIRA FIVE and investigates why traffic lands in the wrong channel or cannot be matched to ad spend. |
+| `mirafive-configure` | Reviews and configures a shop's MIRA FIVE project through MCP. |
+| `mirafive-debug-tracking` | Diagnoses missing, delayed, rejected or duplicated tracking in MIRA FIVE. |
+| `mirafive-funnels` | Builds and reads a shop's MIRA FIVE funnels, the sequence from product view through cart and checkout to the order. |
+| `mirafive-install` | Installs MIRA FIVE in an online shop, from nothing to the first verified event. |
+| `mirafive-reviews` | Writes a shop's weekly marketing review, a client report for a shop, an explanation of a revenue change or a recommendation about an ad budget from MIRA FIVE. |
+| `mirafive-segments` | Previews, saves and applies a shop's MIRA FIVE segments using event, visit, revenue, acquisition, trait and funnel conditions. |
+| `mirafive-sessions` | Investigates what happened in visits to a shop's MIRA FIVE project, where shoppers struggled and what visits that ended in an order had in common. |
+| `mirafive-track` | Adds tracking calls to a shop's code that already has the MIRA FIVE SDK. |
 
 ## Install
 

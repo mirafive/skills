@@ -1,36 +1,41 @@
 ---
 name: mirafive-install
-description: Installs MIRA FIVE in a codebase, from nothing to the first verified event. Detects the stack, picks the SDK package (Next.js, React, TanStack, Vue, Nuxt, Astro, plain JavaScript or a script tag, Node, Convex, PHP, Laravel, Symfony), gets the project's public key, wires the consent banner and checks that the first event arrived at the right consent tier. Use when the person wants to add, install, set up or integrate MIRA FIVE (mirafive) tracking, analytics or revenue attribution in a website, web app, shop or backend that sends no events yet, or asks how to connect a Shopify store. For new events, identify or revenue in code that already has the SDK, use mirafive-track. For events that are sent but missing, refused or wrong, use mirafive-debug-tracking.
+description: Installs MIRA FIVE in an online shop, from nothing to the first verified event. Connects a Shopify store through the MIRA FIVE app, or, for a shop with its own checkout, detects the stack, picks the SDK package (Next.js, React, TanStack, Vue, Nuxt, Astro, plain JavaScript or a script tag, Node, Convex, PHP, Laravel, Symfony), gets the project's public key, wires the consent banner and checks that the first event arrived at the right consent tier. Use when the person wants to add, install, set up or integrate MIRA FIVE (mirafive) tracking, analytics or revenue attribution in a shop's storefront or backend that sends no events yet, or asks how to connect a Shopify store. For paid orders, refunds or new events in code that already has the SDK, use mirafive-track. For events that are sent but missing, refused or wrong, use mirafive-debug-tracking.
 license: MIT
 ---
 
 # Install MIRA FIVE
 
-MIRA FIVE is revenue attribution and analytics for websites, apps and shops. It is consent-aware:
-it follows the site's consent banner and collects what each consent tier allows. Without consent it
-stores nothing on the device and still counts the visit.
+MIRA FIVE is revenue attribution and analytics for online shops. It is consent-aware: it follows
+the shop's consent banner and collects what each consent tier allows. Without consent it stores
+nothing on the device and still counts the visit.
 
 This skill takes a codebase from nothing to the **first verified event**: MIRA FIVE shows an event
-that this codebase sent, at the consent tier the test visit had. The business's own events,
-identify and revenue come after that, with `mirafive-track`.
+that this codebase sent, at the consent tier the test visit had. Paid orders, refunds, identify
+and the shop's own events come after that, with `mirafive-track`.
 
 Answer in the person's language.
 
 ## 1. Read the codebase before you ask anything
 
-Find, from the files:
+A store on Shopify (a Liquid theme with `layout/theme.liquid`, or the person says so) is no codebase
+install: read [references/shopify.md](references/shopify.md) and follow it instead of steps 2 to 5.
+A headless storefront on Shopify follows that reference too, and installs a browser package only
+where the reference says so.
 
-- **The app to install into.** Its framework and package manager, from the manifest and the
-  lockfile. A monorepo can hold several apps: ask which one when it is not obvious.
+For a shop with its own checkout, find from the files:
+
+- **The storefront and the backend to install into.** Their framework and package manager, from
+  the manifest and the lockfile. A monorepo can hold several apps: ask which one when it is not
+  obvious.
+- **Where the order is paid.** The checkout's payment provider and the code that marks an order
+  as paid. Step 7 hands this to `mirafive-track` or, for Stripe, to `mirafive-configure`.
 - **Whether MIRA FIVE is there already.** Search for `mirafive`, `mira_pk_` and `/sdk/mira`. If it
   is, this is no install: go on with `mirafive-track` (to add events) or
   `mirafive-debug-tracking` (events do not arrive).
 - **The consent banner.** A known one (Usercentrics, Cookiebot, consentmanager, CCM19, Borlabs, a
   TCF 2.2 CMP, Google Consent Mode), one the site built itself, or none. Step 5 depends on it.
-- **The site's address in production.** Step 3 needs it. Ask when the code does not say.
-
-A store on Shopify (a Liquid theme, or the person says so) is no codebase install: read
-[references/shopify.md](references/shopify.md) and follow it instead of steps 2 to 5.
+- **The shop's address in production.** Step 3 needs it. Ask when the code does not say.
 
 ## 2. Pick the package
 
@@ -50,29 +55,27 @@ A store on Shopify (a Liquid theme, or the person says so) is no codebase instal
 | `symfony/framework-bundle` | `mirafive/sdk-symfony` | `vendor/mirafive/sdk-symfony/AGENT_GUIDE.md` |
 | other PHP | `mirafive/sdk-php` | `vendor/mirafive/sdk-php/AGENT_GUIDE.md` |
 
-A frontend and a backend in different languages, a backend in a language without a package, a
-native mobile app, or a site builder: read [references/packages.md](references/packages.md).
+A storefront and a backend in different languages, a backend in a language without a package, a
+native shop app, or a hosted shop builder: read [references/packages.md](references/packages.md).
 
 ## 3. Get the project and the public key
 
 Look for MIRA FIVE's tools in your tool list (the server is usually named `mira-five` or
 `MIRA FIVE`) and call `list_projects`.
 
-**It answers:**
+When connected, first check for existing setup.
 
-1. Pick the project. With several, ask which one; never guess between two businesses. None is
-   this business's: ask the person, then `create_project` with its name, the site's production
-   address as `domain`, and its currency and time zone. Its `website` is the source to use, with
-   the script tag in `website.install`; go on at step 4.
-2. `get_source_health` lists the project's sources. A website source that is this site's, or one
-   that has no address and no events yet (a new project comes with one), is the one to use: a
-   second source for the same site would split its numbers. `update_source` with the site's
-   production address as `domain` answers with that source and its `publicKey`.
-3. No such source: `create_source` with kind `web`, a name the person would recognise and the
-   site's production address as `domain`. Its `install` has the public key in the script tag
-   (`install.scriptTag`, for pages without a build step) and in the npm setup (`install.npm`).
-4. The host. The SDKs send to MIRA FIVE's own address by default. Set a host only when
-   `install` names another one, or the person says their MIRA FIVE runs somewhere else.
+1. Choose the correct project. If it is missing, have the person create it in the dashboard
+   with the intended currency and time zone or grant the connection access. Refresh `list_projects`.
+2. Use `list_sources` to find the storefront. Reuse an existing source. In the dashboard's
+   Sources page check the production address and copy its public key. Existing keys do not
+   appear in the source list.
+3. For a new storefront source, explain the project, name and approved production domain.
+   With permission, call `create_source` with kind `web`. If the result is
+   `waiting_for_approval`, give the dashboard link and repeat the same arguments after approval.
+   A successful creation returns `publicKey` and the source. Use the installed guide or
+   the source's dashboard instructions for the snippet.
+4. Use the SDK's default host unless the deployment has an explicitly configured alternative.
 
 **It does not answer, or `create_source` is not listed or refuses:** read
 [references/connect.md](references/connect.md). It has the line or link that connects each client,
@@ -90,8 +93,8 @@ Two keys, two rules:
   ignored by git. If a secret key appears in the conversation anyway, say that it should be
   rotated in the dashboard.
 
-A server part is needed now only when the codebase is a backend alone. For a website, the browser
-part is a complete first install.
+A server part is needed now only when the codebase is a backend alone. For a storefront, the
+browser part is a complete first install; the paid orders follow with `mirafive-track`.
 
 ## 4. Install, then read the guide inside the package
 
@@ -109,47 +112,37 @@ events and revenue to `mirafive-track`, unless the person asked for them now.
 
 The decisions the guide cannot make for you:
 
-- **Consent.** A known banner needs no code: keep the default, which follows it. A banner the site
-  built itself needs the SDK's consent call in the banner's own accept and decline handlers; the
-  guide names the call. No banner at all: keep the default and tell the person that MIRA FIVE then
-  counts without storing anything on the device, with one-day journeys. Setting consent to granted
-  in code is the person's legal decision, never yours, and never a way to make a check pass.
-- **Load it for every visitor.** MIRA FIVE decides by itself what each consent state allows, so
-  the SDK sits outside the banner's script blocking. Gated behind consent, it would miss every
-  visitor who declines.
+- **Consent.** Follow the site's consent policy and the installed SDK's guide. Verify how
+  the existing banner communicates both acceptance and withdrawal. Connect a custom banner
+  through its own choice handlers. Keep the project's blocking rules in place. Never force
+  consent to make a test pass.
 - **Other analytics tools stay.** Add MIRA FIVE beside them; removing one is the person's call.
 - **Where the key lives.** The variable the guide names, in the local env file and in the example
   env file. The hosting's own settings need it too, and only the person can set it there: say so.
-- **Addresses.** The public key works on the address given in step 3 and on `localhost`. A preview
-  or staging address is refused until it is one of the source's `otherDomains` (`update_source`).
+- **Addresses.** Verify the site's production domain in Sources. Add a preview or staging
+  origin only with permission and only when this project should receive its events.
 
 ## 6. Check that the first event arrived
 
-1. Run the app and open a page in a real browser, or ask the person to. A dev server that ran
-   through the install still has the old state: restart one you started, and ask the person to
-   restart theirs instead of stopping it or starting a second one. A request without a browser
-   (curl, a fetch from a script) sends nothing, and a headless browser is marked as a bot: its
-   events are stored but appear in no report.
-2. In the browser's network panel the batch is a `POST` to `/v1/batch` that answers 202. For a
-   backend, run the check the guide names (`checkConnection`, `mirafive:check`) and send one event.
-3. `get_source_health`: the source's `status` is `receiving`, and `ingestLast24h.refused` is
-   empty. Still `waiting` after a minute, or anything refused: `get_rejected_events` names the
-   failing field, and `mirafive-debug-tracking` has the causes.
-4. `get_event_schema` with range `{"preset":"7d"}` lists `$pageview` (a backend: the event sent).
-5. The consent tier: `get_live` shows the visit with its `consent` level, `none` until the banner
-   is answered and after a decline, `analytics` after accepting. Accepting moves the same visit
-   up, and `get_event_schema` then lists `$consent_changed`. On a site with a banner, read the
-   level once before the person answers it and once after. A level that does not follow the
-   choice means the banner's answer does not reach the SDK: go back to step 5.
-6. `get_data_quality` once at the end. On a new project it warns about what is not set up yet (no
-   conversions, no revenue source). Those are next steps, not faults of the install.
+1. Run the app and exercise one page in a browser. Use an isolated test project where
+   possible. For a backend run the guide's connection check and send one test event.
+2. Inspect the batch response. A `202` can contain rejected events. Check `accepted`,
+   `duplicates` and `rejected` for the specific send. A bot or internal visit can be
+   accepted and excluded from reports.
+3. Use `get_source_health`. Check the source's status and last activity and the matching
+   `ingest` row by `sourceId`. Inspect the reasons and counts in `rejected` and check
+   the report delay. If there are failures, use `mirafive-debug-tracking`.
+4. Check `get_event_schema` for the recent `$pageview` or the server event you sent.
+   Reports may need processing time. Verify the project's date range and traffic exclusions.
+5. For browser tracking compare the current visit's `consentTier` in `get_live_now` with
+   the actual choices in a controlled test. Tier zero means no analytics consent. If collection
+   is blocked until consent, verify that no request is sent before it. Verify withdrawal
+   separately. Avoid inferring success from a different visitor's activity.
+6. Read `get_data_quality` for any remaining issue. When MCP is unavailable use the SDK
+   response and the dashboard's Sources, Live and Events pages.
 
-Without MIRA FIVE's tools: steps 1 and 2, then the person looks at Sources in the dashboard, where
-the source shows its first event.
-
-Done when step 3 shows `receiving` with nothing refused and step 5 shows the level that matches
-the test visit. Until then the install is not finished: say what is missing rather than calling it
-done.
+Report the evidence for receipt and consent independently. If either is still pending, say
+which step remains unverified.
 
 ## 7. Tell the person
 
@@ -158,7 +151,8 @@ done.
   the deploy.
 - What the check showed, with the tool and the value (for example `get_source_health`: receiving
   since 14:02).
-- That visits from local development now count in the project, and that the guide says how to
-  keep them out.
-- What comes next: `mirafive-track` for sign-ups, leads, orders and revenue, `mirafive-configure`
-  for what counts as a conversion and for connecting Stripe, Shopify or ad platforms.
+- Whether local traffic is collected or excluded and how the team can verify this in its setup.
+- What comes next: `mirafive-track` for paid orders, refunds and the shop's own events from the
+  server, or `mirafive-configure` to connect the Stripe account of an own checkout instead.
+  `mirafive-configure` also connects Meta, Google Ads, TikTok and Search Console and sets what
+  counts as a conversion. One shop, one leading source for its orders: never both.

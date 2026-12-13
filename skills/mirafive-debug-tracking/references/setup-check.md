@@ -1,27 +1,28 @@
-# Setup check
+# Review a shop's project end to end
 
-Checks a new project's setup: sources sending data, the domains, conversions and revenue defined, consent coverage, unexpected hostnames and self-referrals, and offers the fixes.
+1. **The shop.** Use `get_project`. Check the reporting currency, time zone and revenue
+   date. For each primary conversion confirm that the event or the goal's underlying
+   event, page and property match what the customer considers a success.
+2. **Collection.** Compare the expected storefront, Shopify, Stripe, server, webhook and ad
+   sources with `list_sources`. One leading source per shop delivers its orders. Use
+   `get_source_health` for activity, refused events, dropped money and report lag. A connected account can be waiting on its first import.
+3. **Event shape.** Check `get_event_schema` for the chosen period. It lists up to 500
+   names. Its optional property sample covers up to 5,000 recent events over a separate
+   90-day window. An absent property in a sample is inconclusive.
+4. **Consent.** In a controlled test, compare the state before and after consent and
+   withdrawal. Check `get_live_now` for recent visit tiers. Review the SDK and the
+   dashboard recording settings separately. A visit with consent does not prove a
+   recording exists.
+5. **Money and identity.** Compare one known order against the shop's admin,
+   `get_revenue` and `get_attribution`. Check the order ID, trusted customer link,
+   exchange rate, refund and timing. Look for a second revenue call for an order the
+   Shopify import or Stripe already delivers. Include a partial refund and a guest order.
+6. **Acquisition.** Follow one tagged link through redirects and verify its recorded
+   channel with `query_breakdown`. Compare the ordered rules from `get_project`. Check
+   `get_ad_spend` for paid campaigns and the corresponding data quality checks.
+7. **Cross-check.** Compare `query_metrics` with the customer's report using the same
+   range, model and scope. State any pending work. For an agency repeat the checks
+   independently per client.
 
-These are the steps of the `setup_check` prompt with its defaults. Where the person gave one of these, use it instead:
-
-- `projectId`: The project id from list_projects. Leave empty to pick one with list_projects first.
-
-Check the setup of a MIRA FIVE project (call list_projects first and ask which one if there are several).
-
-Steps:
-1. list_projects: the project's domains, currency, time zone and when the first event arrived.
-2. get_data_quality: its graded checks start the checklist. Every tracking source should be receiving, and a server source or a payment provider matters for revenue; get_source_health shows each source in detail. Without a connected ad platform (Meta Ads, Google Ads) there is no spend by channel; Search Console adds Google search clicks. They are connected in the dashboard under Sources, not through an AI assistant.
-3. get_event_schema with range {"preset":"7d"}: which events arrive, whether $pageview is there, whether revenue events ($revenue) come from a server.
-4. list_conversions: are conversions defined, do their events actually arrive, and which frequent events (candidates) look like results that should count (a sign-up, a booking, a purchase)? If the project has no goal yet (list_projects) and no conversions, ask what it is for (shop, saas, leads, content) and set it with update_project: it switches on the arrived events that fit and names them.
-5. get_overview with range 7d: consent coverage and whether conversions and revenue are above 0.
-6. query_metrics with dimensions ["hostname"], then ["referrer_domain"]: hostnames that are not the project's domains (staging, previews) and referrals from the project's own domains or a payment provider (missing referral exclusions: get_traffic_settings lists the project's own, mira://projects/{projectId}/channel-rules the defaults).
-
-Then give a checklist: each item passed, warning or failed, with the evidence and the fix. Put failures first.
-Offer to apply the fixes you can make (create_conversion, update_traffic_settings for a missing referral exclusion, update_project for a missing domain). Make a change only after the person agrees; changes need the write permission.
-
-Rules for the answer:
-- Name the period, the time zone, the currency and the attribution model and its lookback (the tools name them) with the numbers.
-- Use MIRA's words (resource mira://glossary). Revenue is money from servers and connectors; conversion values are estimates, never revenue.
-- Say how fresh the data is and how much consent coverage limits it, when that matters.
-- Mention unattributed revenue and truncated results instead of hiding them.
-- Do not invent numbers. If a tool cannot answer, say so.
+Report verified items, issues with evidence and items that need access or a fresh test.
+Prioritize problems that change billing, revenue or the ability to honor visitor choices.

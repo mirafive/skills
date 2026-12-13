@@ -1,51 +1,46 @@
-# Starting points by kind of business
+# Set up a shop's project with its owner
 
-What businesses of a kind usually choose, to propose and to check with the person. None of it is a default to apply: every project has its own conversions, currency and time zone, and the person knows how their business gets paid.
+Use these as prompts. Match existing terminology and measured events before proposing a change.
 
-The values a project already has are in `list_conversions` (`lookbackDays`, `acquisition`, `revenueDate`, `defaultModel`, `renewalGraceDays`, `churnGapDays`, and per conversion `revenueInherits`). Leave a value alone when it already fits.
+## The store and its orders
 
-## Subscription software and apps
+Confirm the store, its currency, time zone and sales channels. A Shopify store's order import is
+the financial reference; an own checkout uses its connected Stripe account, a signed webhook or
+the server SDK, never two of them for the same orders. If the storefront and a provider describe
+the same order, verify the shared reference and one counted payment before marking either as a
+conversion. Include a cancellation, a partial refund and a guest order in testing. A test order
+stays out of live revenue.
 
-The question: which channel brings subscribers who stay and pay back?
+## What the shop wants to decide
 
-- Goal `saas`. Revenue counts on the payment day.
-- Conversions: the sign-up, the trial start, the subscription. An activation step inside the product is a funnel step unless the business steers by it.
-- Acquisition: the first conversion acquires a customer unless the person says otherwise. When a trial is what the business counts as winning a customer, the first trial start (`acquisition` with mode `event`). When only paying customers count, `first_purchase`. Every renewal inherits the credit of that journey, so this choice decides which channel a customer's lifetime revenue goes to.
-- Churn gap: how long a subscription may stay unpaid before the customer counts as churned and a return counts as a new acquisition. App stores retry a failed renewal for up to 60 days, so subscriptions sold through them fit 60 better than the default.
-- `revenueInherits` stays off: subscription revenue follows the acquisition.
-- Money: Stripe through `connect_connector`. App store or other billing arrives as server events (mirafive-track).
-- Next: a funnel from sign-up to paid (mirafive-funnels), lifetime value per channel (mirafive-analyze).
+Ask which decision the numbers should support: shifting ad budget between campaigns, finding
+where the checkout loses buyers, or seeing which products bring customers who order again. The
+paid order is the outcome. A newsletter sign-up or a wish list can be a secondary step on the
+way. Read the project's revenue date in `get_project`: by payment date or by the date of the
+conversion a payment belongs to. Name it beside every campaign result.
 
-## Shops
+## Ad accounts and searches
 
-The question: which campaign and ad sold what, after refunds?
+Connect the ad accounts that spend money: Meta, Google Ads, TikTok. Check the account choice,
+currency and the latest complete day after the first sync. A platform's own purchase count is
+the platform's claim, separate from the orders MIRA credits. Search Console adds searches and
+clicks, which are a separate observation from tracked visits.
 
-- Goal `shop`. Revenue counts on the payment day.
-- Conversion: the order. Product view, cart and checkout are steps of the checkout funnel (mirafive-funnels).
-- `revenueInherits` stays off: an order is credited to the journey that led to it.
-- Model: keep the project's model unless the person has a reason from their own numbers. When buying takes several visits (`get_journeys` has the touchpoints and the days to convert), show the comparison (`get_attribution` with `models: true`) and let the person decide whether a model that also credits earlier visits describes the shop better.
-- Money: the shop system (Shopify through `connect_connector`) or the payment provider (Stripe). The ad platforms for spend, so campaigns show their return.
-- Visits to leave out: a payment page of the shop's own that shows up as a referrer. Product or variant ids in the query string (`sku`, `variant_id`) are kept only when added to the URL parameters; without them such pages count as one.
+## The checkout
 
-## Leads and services
+Choose a checkout sequence that matches the shop's actual steps, redirects and later payment
+notifications. An express checkout can skip steps: a skipped step is no loss. In a Shopify
+store the app's pixel sends the checkout steps; an own checkout sends its own.
 
-The question: which marketing brings leads that become paying customers weeks later?
+## Agency
 
-- Goal `leads`. The main number is conversions, revenue counts on the conversion's day, and later one-time payments inherit the lead's credit unless set otherwise.
-- Conversions: the lead (a request, a form, a call) and the booking. What happens to a lead afterwards (qualified, won, lost) is a pipeline (mirafive-funnels), fed by the CRM's events (mirafive-track).
-- `revenueInherits` on for every result that is paid later. Check that it is on for the conversion the invoice follows.
-- Lookback: lengthen it when the sale takes longer than the lookback covers. It reaches up to a year.
-- Model: when the first visit lies well before the lead (`get_journeys` has the days to convert), show the comparison (`get_attribution` with `models: true`) and let the person decide whether a model that also credits the visit that opened the journey (first touch, W-shaped) describes their sales better than the project's model.
-- A recent period's revenue is still being paid (the note `paid-later`): steer alerts by conversions and the cost per conversion, not by revenue.
-- A lead that turned out to be spam, a duplicate or a test: `retract_event` withdraws it, after the person confirms.
+List the projects and confirm a single shop before each write. Check the shop's reporting
+currency, time zone, campaign naming, conversions and connected ad accounts. Compare only
+compatible metrics and periods. A source from another client is never an acceptable substitute
+for a missing connection.
 
-## Agencies
+## Finish
 
-The question: what did we earn each client, and where should the budget go?
-
-- Each client is a project of its own with its own goal, currency, time zone and conversions. Set each one up by the client's kind of business, with the sections above.
-- `list_projects` shows every project the connection may see. Name the project in every proposal and check it in every confirmation summary before you pass it on: a change in the wrong client's project is the mistake to avoid.
-- Never carry one client's settings over to another without asking: the same event name can mean different things.
-- Visits to leave out: the agency's own office or VPN in each client project, next to the client's.
-- Notes: record each campaign launch and each change to a client's site on its day, so a later review can explain a change.
-- Mails: the weekly report is per project and per member.
+Read `get_project` and `list_sources` again. Verify a representative order through
+`query_metrics` and `get_revenue`. Check `get_data_quality` for independent warnings and name
+any delay. Leave unconfirmed configuration as a proposal.

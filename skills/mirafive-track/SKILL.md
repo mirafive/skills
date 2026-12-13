@@ -1,12 +1,13 @@
 ---
 name: mirafive-track
-description: Adds tracking calls to code that already has the MIRA FIVE SDK. Covers custom events and their names, identify with the app's own user id, groups for B2B accounts, revenue sent from the server in minor units with a currency, stable ids so that nothing counts twice (entryId, eventIdFor), passing the visitor's anonymousId to the server so a purchase joins its visit, events that start no visit, survey answers ("How did you hear about us?"), and withdrawing an event. Use before writing any code that sends an event, a user or money to MIRA FIVE (mirafive), for example when the person wants a sign-up, lead, booking, order, purchase, subscription payment or refund to show up there, wants to track or measure something people do, or wants users identified. Use mirafive-install first when the SDK is not in the codebase, mirafive-configure to make an event count as a conversion or to connect Stripe or Shopify, and mirafive-debug-tracking when events that are sent do not arrive or count twice.
+description: Adds tracking calls to a shop's code that already has the MIRA FIVE SDK. Covers custom events and their names, identify with the shop's own customer id, paid orders and refunds sent from the server in minor units with a currency, stable ids so that nothing counts twice (entryId, eventIdFor), passing the visitor's anonymousId to the server so an order joins its visit, events that start no visit, survey answers ("How did you hear about us?"), and withdrawing a test order. Use before writing any code that sends an event, a customer or money to MIRA FIVE (mirafive), for example when the person wants an order, a refund, a checkout step or a newsletter sign-up to show up there, wants to track or measure something shoppers do, or wants customers identified. Use mirafive-install first when the SDK is not in the codebase, mirafive-configure to make an event count as a conversion or to connect Stripe or Shopify, and mirafive-debug-tracking when events that are sent do not arrive or count twice.
 license: MIT
 ---
 
 # Track with MIRA FIVE
 
-Adding events, identify and revenue to a codebase that already sends to MIRA FIVE. The calls
+Adding events, identify, paid orders and refunds to a shop's codebase that already sends to MIRA
+FIVE. The calls
 themselves are short. What goes wrong is where a fact is sent from, and whether it counts once.
 
 Answer in the person's language.
@@ -19,49 +20,50 @@ Answer in the person's language.
    `vendor/mirafive/<package>/AGENT_GUIDE.md` (an older version: the `README.md` beside it). Take
    every call, option and variable name from it. This skill decides what to send and from where;
    the guide says how.
-3. With MIRA FIVE's tools: `get_event_schema` shows the events that arrive already, with their
-   properties, and `get_source_health` shows the sources and, under `connectors`, a connected
-   payment provider. Reuse an existing event name instead of adding a second one for the same
-   thing. Without the tools, ask the person which payment provider the business uses.
+3. Use `get_event_schema` for existing event names and `verbose` for a limited sample of
+   property names and types. Check `list_sources` for a connected payment provider before
+   sending money. Reuse the name for the same action. Without MCP confirm the payment
+   source with the person.
 
 ## 2. Decide where each fact is sent from
 
 | The fact | Sent from | Why |
 | --- | --- | --- |
 | A page view, engaged time, an outbound click, a download, a form submit | nowhere: the browser SDK sends them by itself | Code for them would count them twice |
-| Something a person does in the page that has no result yet (opened the pricing page, started the sign-up) | the browser | Only the browser saw it |
-| A result (a sign-up, a lead, a booking, an order) | the server, once, where the record is written | The server knows it happened; a browser can be closed, blocked or replayed |
+| Something a shopper does in the page that has no result yet (filtered a collection, applied a coupon, started the checkout) | the browser | Only the browser saw it |
+| A result (a paid order, a newsletter sign-up) | the server, once, where the record is written | The server knows it happened; a browser can be closed, blocked or replayed |
 | Money | the server, or no code at all | A public key can never create revenue |
-| Who the person is | both: the browser on sign-in, the server with each result | The browser links the device, the server's word is the one money follows |
+| Who the customer is | both: the browser on sign-in, the server with each order | The browser links the device, the server's word is the one money follows |
 
 A result sent from the browser and again from the server counts twice. Pick the server.
 
-**Money has a question before any code: does a connector deliver it?** A connected payment
-provider (Stripe, a Shopify store) already brings every payment, refund and renewal. Then the
-server sends no amounts. Its job is to say who paid: the provider's customer id in `identify`, on
-the server (the guide shows `externalIds`). Connecting a provider is `mirafive-configure`. Send
-revenue from code only for money no connector sees, such as invoices from the business's own
-billing, and read [references/money-and-ids.md](references/money-and-ids.md) before you write it.
+**Money has a question before any code: does a connector deliver it?** A connected Shopify store
+already brings every order and refund; so does a connected Stripe account for an own checkout.
+Then the server sends no amounts. For Stripe its job is to say who paid: the Stripe customer id in
+`identify`, on the server (the guide shows `externalIds`). Connecting either is
+`mirafive-configure`. Send revenue from code only for orders no connector sees, such as a checkout
+on a payment provider without a connector, and read
+[references/money-and-ids.md](references/money-and-ids.md) before you write it.
 
 ## 3. Write the calls
 
 For every event you add:
 
 - **Name it** for what happened, in lowercase with underscores, object first and the verb in the
-  past: `trial_started`, `quote_requested`, `order_paid`. What varies goes into properties, never
+  past: `checkout_started`, `newsletter_subscribed`, `order_paid`. What varies goes into properties, never
   into the name. Rules and edge cases: [references/naming.md](references/naming.md).
 - **Keep personal data out** of names, properties and URLs. An email, a name or a phone number
   goes into the traits of `identify`, which are stored encrypted. MIRA FIVE removes personal data
   it finds elsewhere.
-- **Identify with the app's own user id**, the one the database uses, never an email. In the
-  browser when the person signs in, and reset on sign-out. On the server, pass that same id with
-  every result.
+- **Identify with the shop's own customer id**, the one the database uses, never an email. In the
+  browser when the customer signs in, and reset on sign-out. On the server, pass that same id with
+  every order. A guest checkout has no customer id: send its order with the `anonymousId` alone.
 - **Give every result a stable id** from the record it stands for, with the SDK's `eventIdFor`:
-  the key `lead:8841:created` gives the same id on every retry and in every SDK. A job that runs
+  the key `order:8841:paid` gives the same id on every retry and in every SDK. A job that runs
   twice then counts once, and the event can be withdrawn later.
 - **Join the result to its visit.** The browser SDK exposes the visitor's anonymous id. Send it
-  along with the request that creates the result and set it as `anonymousId` on the server event,
-  beside the user id. It is absent without analytics consent: then send the event without it,
+  along with the checkout request and store it on the order, then set it as `anonymousId` on the
+  server event, beside the customer id. It is absent without analytics consent: then send the event without it,
   never with an id of your own making.
 - **Mark what the person did not cause.** An event from a timer, a background sync or a playing
   video carries `$non_interaction: true` in its properties, so it starts no visit.
@@ -69,7 +71,7 @@ For every event you add:
   The guide says where a flush belongs (the end of a script or a serverless function), and nowhere
   else.
 
-Examples for a SaaS product, a shop, a lead business and an agency:
+Examples for a shop with its own checkout, a checkout on Stripe and an agency with several shops:
 [references/examples.md](references/examples.md).
 
 **Asking "How did you hear about us?"** is the business's own form question, sent as a survey
@@ -80,30 +82,32 @@ answer: where to ask, the options, and how a later answer names its order are in
 
 - **A conversion is a setting.** An event counts as a conversion once the project says so. Tell
   the person which of the new events are results, and that `mirafive-configure` makes them count.
+  A paid order counts through its revenue; a newsletter sign-up is a step on the way to one.
 - **A secret key never passes through you.** Server calls read it from the environment, where the
   person put it. If the backend has none yet, the person creates a server source in the dashboard
   (Sources, "Add server").
-- **Withdrawing.** A lead that turned out to be spam or a duplicate, or a test order, is taken
-  back from the server with the SDK's `retract` and the id the event was sent with, which is why
-  results get stable ids. One event by hand: `retract_event`, which the person confirms.
+- **Withdrawing.** A test order or a duplicate event is taken back from the server with the SDK's
+  `retract` and the id the event was sent with, which is why results get stable ids. A real order
+  that was refunded gets a refund, never a retract. A separate payment recorded by a provider
+  remains independent.
 
 ## 5. Check each new event
 
-Trigger each one once, the way a person would, then:
+Use a controlled test project. Trigger one action at a time.
 
-1. `get_event_schema` with range `{"preset":"7d"}`: the name is there, with the properties and
-   value types you meant.
-2. `get_source_health`: for the source, `ingestLast24h.refused` is empty, and `redacted`,
-   `revenueDropped`, `droppedPropertyKeys` and `pseudonymizedIds` did not rise. Each of them names
-   a mistake in the call: `get_rejected_events` shows the failing field, and
-   `mirafive-debug-tracking` has the causes.
-3. For money, `get_revenue` with view `ledger`: the payment is there once, with the right amount
-   and currency. Trigger the same payment a second time: it must still be there once.
-4. Withdraw what the test created (`retract` with the reason `test`, or `retract_event`), so test
-   leads and orders stay out of the person's numbers.
+1. Check the SDK response and error callback. For `get_source_health` match the
+   `ingest` row by `sourceId`. Inspect `accepted`, `duplicates`, `rejected`,
+   `revenueDropped` and `droppedPropertyKeys`. Use verbose output for pseudonymized IDs
+   and unknown fields. Investigate surprises before sending another batch.
+2. Use `get_event_schema` to check the event name after processing. Property names and
+   types come from a limited sample in verbose mode. Verify the actual payload locally
+   without printing personal data or secrets.
+3. Verify the payment in the project's revenue report. In a test environment, retry
+   the identical business event with the same event ID, original time and payment entry
+   ID. Confirm one counted payment and the expected change in `get_revenue`. Keep
+   test-mode provider data separate from live totals.
+4. For synthetic SDK data use the server's `retract` with the original ID and reason
+   `test`. Check the reports after processing. A real refund needs its own ledger entry.
 
-Without MIRA FIVE's tools, ask the person to look at Events and Sources in the dashboard.
-
-Done when every new event passed 1 and 2, money passed 3, and the test data is withdrawn. Then
-tell the person what each event is called, where it is sent from, and which ones they should make
-conversions.
+Without MCP use the dashboard's Events and Sources pages. Report which checks passed,
+what remains uncertain and which actions are candidates for conversions.

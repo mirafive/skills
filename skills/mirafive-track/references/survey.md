@@ -7,10 +7,11 @@ send the answer with the SDK.
 
 ## Where to ask
 
-- **In the form that converts** (the sign-up, the lead form, the checkout): best. The answer goes
-  out with the result, and an answer up to 5 seconds after its conversion counts for it.
-- **On the page after** (the order confirmation, the first onboarding step): when the form must
-  stay short. The answer then comes later and has to name what it follows (below).
+- **In the checkout of an own shop:** best. The answer goes out with the order, and an answer up
+  to 5 seconds after its conversion counts for it.
+- **On the order confirmation page:** when the checkout must stay short, and in a Shopify store,
+  whose checkout the shop does not build. The answer then comes later and has to name the order
+  it follows (below).
 
 Keep the question optional. A forced answer is a guess, and a guess credits the wrong channel.
 
@@ -29,15 +30,15 @@ Keep the question optional. A forced answer is a guess, and a guess credits the 
 
 ## Sending it
 
-- **With the result:** from where the result is sent, in the same request. On the server, the
-  form posts the answer with its other fields, and `touchpoint` sends it with the kind `survey`,
-  the same `userId` and `anonymousId` as the result, and an `eventId` from `eventIdFor`
-  (`survey:<record id>`), so a retry counts once. Only where the result itself is a browser event:
-  `mira.survey()` right beside that call.
-- **Later, naming what it follows:** from the server, for the same person as the order or the
-  result, with `externalRef` set to the order's ledger entry (the `entryId` its revenue was sent
-  with, or `shopify:order-<id>` for a Shopify order) or to the result's `eventId`. The answer then
-  counts for that order or result although it came minutes later. The browser SDK takes
+- **With the order:** from where the order is sent, in the same request. On the server, the
+  checkout posts the answer with its other fields, and `touchpoint` sends it with the kind
+  `survey`, the same `userId` and `anonymousId` as the order, and an `eventId` from `eventIdFor`
+  (`survey:order:<order id>`), so a retry counts once. Only where the result itself is a browser
+  event, such as a newsletter sign-up: `mira.survey()` right beside that call.
+- **Later, naming the order:** from the server, for the same customer as the order, with
+  `externalRef` set to the order's ledger entry (the `entryId` its revenue was sent with, or
+  `shopify:order-<id>` for a Shopify order). The answer then counts for that order although it
+  came minutes later. The browser SDK takes
   `externalRef` in `mira.survey()` from version 2.7.0; check the installed guide before using it
   there.
 

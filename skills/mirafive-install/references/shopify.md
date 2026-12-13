@@ -1,54 +1,54 @@
-# A Shopify store
+# Connect a Shopify store
 
-A store on Shopify is connected, not installed: the storefront and the checkout are Shopify's, and
-most of the steps happen in Shopify's admin and in MIRA FIVE's dashboard, by the person's hand.
-Your part is to lead through them in order and to check each piece as it arrives.
+Confirm the project and the store with the person. The MIRA FIVE app brings three things: the
+store's orders and refunds, the storefront's visits through a theme app embed, and the checkout
+steps through an app pixel. A headless storefront can have its own browser SDK integration. Check
+for an existing installation or pixel before adding code that could send the same visit twice.
 
-A headless storefront (the shop's own Next.js, Nuxt or Hydrogen app in front of Shopify) is a
-codebase: install it with the skill's steps 2 to 6, and connect the store as below for its orders.
+One store, one leading source for its orders. With the store connected, the shop's server sends
+no revenue calls for the same orders: they would count twice.
 
 ## With MIRA FIVE's tools
 
-1. `list_projects` for the project. Ask for the store's address when you do not know it.
-2. The steps come from MIRA FIVE, written for this project. If your client offers MCP prompts,
-   start the `connect_shopify` prompt with the project's id and follow it. Otherwise call
-   `connect_connector` with the project and provider `shopify`: its `steps` are the current ones
-   and `connectUrl` is the link the person opens.
-3. The person installs MIRA FIVE's Shopify app from that dialog. Installing an app is their
-   decision: tell them what Shopify's page asks for and wait.
-4. Check, in this order:
-   - `get_source_health`: under `connectors` the Shopify connection is in `backfill` (the first
-     import of past orders) or `healthy`, and the store's website source is `receiving`.
-   - `get_source_setup` for that website source: `arrival.storefrontVisit` turns true after a
-     visit to the storefront, `arrival.checkoutStep` after a checkout was started. Ask the person
-     to open the store in a private window, accept the banner if there is one and start a
-     checkout. No order is needed.
+1. Use `list_projects` and `list_sources` to find the project and its Shopify source.
+   Inspect `list_connectors` for the Shopify offer and plan. An agency must keep each
+   store in the intended client's project.
+2. Reuse an existing source. For a new store with permission, an owner or admin can use
+   `create_source` with kind `shopify` and a recognizable name. If dashboard approval is
+   required, provide the returned link and wait for approval before repeating the same call.
+3. Call `connect_connector` with the project ID and the Shopify source ID. Give the
+   person the returned `connectUrl`. An owner or admin opens it while signed in and
+   chooses the correct store. Installing the app, its permissions and any subscription are
+   the person's decision. Never collect an access token or webhook secret in chat.
+4. Back in MIRA FIVE, the Shopify source imports the orders of the last 60 days by itself. A
+   store without orders imports none, which is fine. Check `list_sources` for status,
+   connected account and sync time. If installation fails or the store already belongs to
+   another project, stop and explain the reported conflict. Avoid creating more sources or
+   moving the store.
+5. The storefront script is a theme app embed. The person switches it on from the Shopify
+   card on MIRA's Sources page, which opens Shopify's theme editor at App embeds, and saves
+   the theme. Without it MIRA receives orders but no visits. The checkout pixel installs
+   with the app: never add a custom pixel beside it.
+6. Check `get_source_health` for activity. Test the storefront with the store's actual
+   consent setup: view a product and put it in the cart, then inspect `get_event_schema`
+   for `product_viewed`, `product_added_to_cart` and the checkout events. Review Shopify's
+   customer privacy settings with the owner. Never change a visitor's choice to complete
+   the test.
+7. Verify the order import separately. A test order is stored and never counted as revenue.
+   Confirm the amount and currency of an existing live order with the owner when available.
+   Do not place a real order to verify tracking.
 
-## When the app cannot be installed
+## What the person sees first
 
-Shopify refuses it, the person may not install apps, or they decline. Then the setup is by hand,
-and `get_source_setup` has it: `platformSteps.steps` in order, with the theme snippet and the
-checkout pixel in `platformSteps.snippets`, the project's public key already in them.
+The imported orders appear before any visit does. Their visits from before the install are
+not known, so they stay unassigned in attribution. Say so, and say from which day visits are
+measured. A customer's first order since the import is not proof of a new customer: earlier
+orders are possible.
 
-Two of its steps need the person before you act:
+## From the dashboard
 
-- Turning on the checkout pixel (`update_source` with `sandboxedPixel`) lets other websites send
-  visits and checkout steps in the shop's name. Say what it means first; the tool asks them to
-  confirm.
-- The webhook secret is a secret: only the person copies it, into MIRA FIVE's own field, never
-  into the conversation.
-
-## Without MIRA FIVE's tools
-
-The dashboard has the same walk: the project's Sources page, Connect Shopify. The person can copy
-a ready prompt from that dialog ("With your AI assistant") into the conversation; it holds the
-project's own links and steps. Follow it, and say how to connect MIRA FIVE's tools (the skill's
-step 3 leads to the line for each client), so the check can be read instead of asked for.
-
-## What to tell the person
-
-- A test order is stored and never counted as revenue. That is correct.
-- The store's cookie banner and Shopify's customer privacy settings must be set up for the regions
-  the store sells to. Where Shopify's settings ask for no consent, MIRA FIVE counts visitors as
-  having given it.
-- Goal, currency and conversions of the project are `mirafive-configure`.
+Open Sources for the intended project. Use the Shopify connection details and setup
+instructions shown there. If the person cannot install the app, check which alternative
+connection methods the deployment offers. Only use a manual setup supported by the
+project. State what could be confirmed about the storefront, checkout, order import and
+attribution independently.
