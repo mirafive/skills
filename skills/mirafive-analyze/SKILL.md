@@ -38,6 +38,7 @@ must be returned by MIRA FIVE. Leave a missing measure open and explain what wou
 | Who received credit? | `get_attribution` for totals, rows and unattributed outcomes. Use `compare_attribution_models` to test the ranking. |
 | How much did an ad cost? | [Campaigns and spend](references/campaigns-and-spend.md) |
 | Which payments and refunds are counted? | `get_revenue` for gross payments, refunds, net revenue, sales, a series and the top products. Use the dashboard for individual entries. |
+| Which products do our ads sell? | `get_products` for each ad's promoted product beside what its credited orders bought. |
 | Did refunds change the leading campaign? | `get_campaign_check` for the shop's ranking, spend coverage and unlinked amounts. |
 | Why do Shopify orders and payments differ? | `get_shopify_reconciliation` to compare order dates with successful transactions per currency. |
 | What did new customers bring over time? | `get_cohorts` for customers by acquisition month, their net revenue and paying share in the months after, CAC and payback. |

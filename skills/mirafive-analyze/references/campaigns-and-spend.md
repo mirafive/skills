@@ -20,6 +20,12 @@ level. The report's total includes rows beyond the displayed list.
    shift. Include what could not be credited. For a customer payback question, use `get_cohorts`
    and describe the cohort it actually covers.
 
+`get_products` compares what each ad, campaign or landing page promotes with what the orders
+credited to its visits bought, net of refunds, by product. It counts only visits that came
+through an ad. An order shared with an organic or direct visit gives the ad only its own share.
+Links whose `source` is `none` have no product yet: name them instead of guessing one, and
+offer `mirafive-configure` to assign it.
+
 A recent campaign's orders can still be refunded. Compare periods whose refunds have had time
 to arrive, or say how recent the orders are. The platform's own purchase count is a separate
 claim from the conversions MIRA credits. Never infer additional sales from a channel's

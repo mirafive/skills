@@ -1,6 +1,6 @@
 ---
 name: mirafive-configure
-description: Reviews and configures a shop's MIRA FIVE project through MCP. Use to set up data sources, connect a Shopify store, the Stripe account of an own checkout, Meta, Google Ads, TikTok or Search Console, test a signed shop webhook, define conversions and channel rules, save checkout funnels or segments, add an annotation or check which changes belong in the dashboard. For application code use mirafive-install or mirafive-track.
+description: Reviews and configures a shop's MIRA FIVE project through MCP. Use to set up data sources, connect a Shopify store, the Stripe account of an own checkout, Meta, Google Ads, TikTok or Search Console, test a signed shop webhook, define conversions and channel rules, assign the products ads promote, save checkout funnels or segments, add an annotation or check which changes belong in the dashboard. For application code use mirafive-install or mirafive-track.
 license: MIT
 ---
 
@@ -67,6 +67,12 @@ project. Keep each agency client's configuration and credentials separate.
 - **Channel.** Verify the stored traffic and the first matching rule. Use
   `create_channel_rule` for a narrow new condition after explaining how a recomputation
   can change historical credit. Edit, remove or reorder existing rules in settings.
+- **Product.** Use `get_products` to see each ad, campaign and landing path with its keys and
+  current product. `withoutProduct` lists the links that have none. A `source` of `auto` is
+  a suggestion from the catalog that stands in until someone assigns a product. After approval
+  pass one key and a product ID from `catalog` to `set_product_mapping`. An empty product
+  removes the assignment. An ad's product wins over its landing path's, the path's over its
+  campaign's, so assign at the narrowest level that is true. Read the report again to verify.
 - **Funnel.** Use `get_funnel_report` with temporary steps for a sequence, such as product
   view, cart, checkout and payment. Confirm the window, paths, event names and unit. Only an
   owner or admin can save with `create_funnel`, in sequence mode. Check the returned ID and
