@@ -12,7 +12,7 @@ project. Keep each agency client's configuration and credentials separate.
 
 ## Review first
 
-- Use `get_project` for the goal, brief, domains, time zone, currency, attribution model,
+- Use `get_project` for the brief, domains, time zone, currency, attribution model,
   lookback, conversions, ordered channel rules and saved funnel and segment IDs.
 - Compare `list_sources` with `list_connectors`. The latter lists available collection
   kinds, connector sign-in methods, plan requirements and webhook templates. Availability
@@ -51,16 +51,19 @@ project. Keep each agency client's configuration and credentials separate.
   in `list_sources`. A connection link alone proves no data arrived.
 - A webhook source is for a shop system without a connector that sends signed order webhooks.
   Creating one requires the owner or admin role. Agree the mapping of the order id, amount,
-  currency and time with the person, and the signature the shop system uses. Arrange a private
-  way to place the one-time address and secret in the sender before creation. If no such path
-  is available, have the person create it in the dashboard. Avoid echoing secrets. Use `test_webhook_mapping` with a synthetic
+  currency and time with the person, and the signature the shop system uses. The answer holds the
+  address, never the secret: give the person `openUrl`, where they choose New secret and copy both
+  into the shop system themselves. Use `test_webhook_mapping` with a synthetic
   payload to check the event, timestamp, ID and amount. A mapping preview does not exercise
   delivery or signature verification. Follow it with the platform's test delivery.
 
 ## Definitions
 
 - **Conversion.** Use `create_conversion` for an observed event. State the kind and role.
-  Primary outcomes feed conversion totals and rates. A secondary outcome describes a step.
+  Primary outcomes are what the project is for, and every report leads with them: a purchase, a
+  lead, a subscription, or a sign-up where nothing is sold. They feed conversion totals and rates.
+  A secondary outcome describes a step. What a lead or a subscriber pays later is revenue credited
+  to the visits that won them, never an order.
   A paid order counts through its revenue. A pixel's `checkout_completed` is a step on the
   way, never money or a confirmed order. A fixed minor-unit value is an estimate. Never present
   it as a received payment. Configure goals that match a page or property in project settings.

@@ -10,13 +10,15 @@ evidence or did not apply. Check a specific condition before relying on the over
   ago. `receiving` says an event arrived recently. Ask about expected volume before
   diagnosing a low-frequency server source.
 - `get_source_health` covers 24 hourly buckets including the current hour. Its verbose
-  result adds a seven-day baseline, property keys, unknown fields and pseudonymized IDs.
-  `spoolDepth` concerns events still awaiting storage. `reportDelayMinutes` concerns pending
-  processing. Check both before asking for a resend.
-- Compare `accepted` with `duplicates` and `rejected` by source. A sequence gap suggests
-  a missing batch. Check unloads, connectivity and the server's flush lifecycle. Look in
-  the dashboard for the source's recent rejection samples when available. Keep values
-  private.
+  result adds a seven-day baseline, property keys and pseudonymized IDs. `reportDelayMinutes`
+  concerns pending processing. Check it before asking for a resend.
+- `incidents` in a report's answer are what MIRA's monitor finds broken now: a source that
+  stopped, a sign-in to renew, a sync that fails. Start there.
+- Compare `accepted` with `duplicates` and `rejected` by source. Duplicates are normal: a browser
+  sends what a closing page handed over once more, and each event counts once. MIRA cannot count
+  events that never reached it. If some are missing, check unloads, connectivity and the server's
+  flush lifecycle. Look in the dashboard for the source's recent rejection samples when available.
+  Keep values private.
 
 | Observation | Next check |
 | --- | --- |

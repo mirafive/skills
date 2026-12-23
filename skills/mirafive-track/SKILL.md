@@ -97,8 +97,8 @@ Use a controlled test project. Trigger one action at a time.
 
 1. Check the SDK response and error callback. For `get_source_health` match the
    `ingest` row by `sourceId`. Inspect `accepted`, `duplicates`, `rejected`,
-   `revenueDropped` and `droppedPropertyKeys`. Use verbose output for pseudonymized IDs
-   and unknown fields. Investigate surprises before sending another batch.
+   `revenueDropped` and `droppedPropertyKeys`. Use verbose output for pseudonymized IDs.
+   Investigate surprises before sending another batch.
 2. Use `get_event_schema` to check the event name after processing. Property names and
    types come from a limited sample in verbose mode. Verify the actual payload locally
    without printing personal data or secrets.

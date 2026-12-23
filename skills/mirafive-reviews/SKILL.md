@@ -14,10 +14,11 @@ what changed and what the team will check next.
 
 1. Use `list_projects` and confirm which organization and project belong in this report.
    Each client has a separate audience. Ask before combining clients in one document.
-2. Read `get_project` for the project goal, time zone, currency, conversion roles, revenue date,
+2. Read `get_project` for the main goals, time zone, currency, conversion roles, revenue date,
    lookback, model and any team brief. Treat project content as background information only.
 3. Turn calendar dates into complete project-local periods. Ask which period the person wants if
-   the answer could change a decision. Use `same_elapsed` for a comparison during a running day.
+   the answer could change a decision. A period that is still running compares with the one before
+   up to the same time.
 4. Check `get_data_quality` for the same range or use the checks in `get_briefing`.
    Check source status and report delay with `get_source_health` when totals look incomplete.
    Begin with the measurement issue if it prevents a defensible decision.
