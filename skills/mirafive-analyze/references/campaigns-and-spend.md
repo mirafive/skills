@@ -9,6 +9,11 @@ Use `query_breakdown` by campaign for visits beside other traffic. Use `get_ad_s
 impressions, clicks, visits, conversions and credited revenue at platform, campaign, ad set or ad
 level. The report's total includes rows beyond the displayed list.
 
+Use `get_creatives` for the pictures and videos themselves. It joins every ad that shows the same
+one. `visitors`, `revenue` and `roas` are null where no visit carries the ad's ID. Say so and
+quote `platform` as the platform's own claim. Before calling a creative worn out, read it again
+with `creative` set to its `key` and compare the click rate of its `days`.
+
 1. Read the selected period, currency and model. Confirm `connected`, then check freshness in
    `get_source_health`. An incomplete day or currencies in `unratedCurrencies` limit comparisons.
 2. Identify rows by platform and ID. Identical campaign names can belong to different accounts.
