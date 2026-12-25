@@ -42,6 +42,7 @@ must be returned by MIRA FIVE. Leave a missing measure open and explain what wou
 | Did refunds change the leading campaign? | `get_campaign_check` for the shop's ranking, spend coverage and unlinked amounts. |
 | Why do Shopify orders and payments differ? | `get_shopify_reconciliation` to compare order dates with successful transactions per currency. |
 | What did new customers bring over time? | `get_cohorts` for customers by acquisition month, their net revenue and paying share in the months after, CAC and payback. |
+| How does an A/B test do? | `get_experiments`. Use `mirafive-experiments` to plan, start or end one. |
 | What paths lead to a conversion? | `get_journeys` for aggregate paths. Use `mirafive-sessions` for individual visits. |
 | Which searches bring clicks? | `get_search_console` by query, page, device or country. A search click and a tracked visit are separate observations. |
 | Where does a flow lose people? | `get_funnel_report` and the `mirafive-funnels` skill. |
