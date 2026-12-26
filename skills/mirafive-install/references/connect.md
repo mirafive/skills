@@ -27,8 +27,8 @@ after a reconnect or in a new session: check with `list_projects` before you go 
 
 Pass the tool's own sentence on to the person; it says what to change. The usual cases:
 
-- **`create_source` is missing.** Check the connection's write grant, `setup` toolset,
-  paid plan and organization policy. Use the manual setup when writes are unavailable.
+- **`create_source` is missing.** Check the connection's write grant, `setup` toolset
+  and organization policy. Use the manual setup when writes are unavailable.
 - **The role cannot perform the action.** Respect the refusal. A project member can
   add a collection source with write access. An owner or admin connects a platform.
 - **`list_projects` is empty.** Take the organization from `list_organizations` and add the project
