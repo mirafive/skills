@@ -65,8 +65,9 @@ For every event you add:
   along with the checkout request and store it on the order, then set it as `anonymousId` on the
   server event, beside the customer id. It is absent without analytics consent: then send the event without it,
   never with an id of your own making.
-- **Mark what the person did not cause.** An event from a timer, a background sync or a playing
-  video carries `$non_interaction: true` in its properties, so it starts no visit.
+- **Mark what the person did not cause.** An event from a timer, a background sync, a playing video,
+  a section that came into view or a page that is left carries `$non_interaction: true` in its
+  properties, so it starts no visit and leaves the bounce rate alone.
 - **Let the calls run on their own.** They return nothing, never throw and batch by themselves.
   The guide says where a flush belongs (the end of a script or a serverless function), and nowhere
   else.
