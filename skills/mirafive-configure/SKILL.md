@@ -110,6 +110,16 @@ each time: MIRA counts it, so every assistant and the dashboard give the same an
   by less than 10.00 of spend: say there is not enough data yet, never 0.
 - `display.figures` with `metric:<id>` puts it on the dashboard.
 
+## Their days and their words
+
+- `calendar.restDays` and `calendar.periods` say when the business rests, runs a promotion or has its
+  season. Ask for them when an alert went off on a Sunday or numbers fall after a sale. Closed,
+  busy and quiet explain one direction only: a drop on a day of rest is silent, a rise is not.
+- Set `yearly` only for days that stay the same, such as Christmas. Black Friday and Easter move: enter
+  each year's days.
+- `display.channelNames` takes the words the business uses, such as `{"paid_search": "Google Ads"}`. A
+  name stands for the whole channel, so it must fit everything in it. Ids stay the same in every call.
+
 ## Confirm changes
 
 1. Read the current tool list. Setup writes require the connection's `setup` tools and
