@@ -83,6 +83,19 @@ goods, each order, each payment and all advertising. Propose it to whoever sells
 
 This is no bookkeeping: rent, wages and taxes on income are in none of it. Say so when it matters.
 
+## What a lead is worth
+
+Where money comes later or never through MIRA, a goal can carry a value: `valueMinor` for all of them,
+`values` for those that differ by a property of the event, such as `{property: "form", value: "demo"}`.
+
+1. `get_event_schema` with `verbose` names the event's properties, not what they hold. Take the values from
+   the site's code or ask the person: one that is spelled differently never matches.
+2. Work the value out with the person: what a won deal brings, times the share of these leads that is
+   won. Show them the sum. Do not take a number from the internet.
+3. `display.goalValues: true` shows it in the reports as an estimate. It is no revenue: never add the
+   two, and say "estimated" whenever you name it. `estimate.withoutValue` counts goals nobody valued.
+4. Ad platforms the project reports its goals to receive the same values. Say so before you change one.
+
 ## Confirm changes
 
 1. Read the current tool list. Setup writes require the connection's `setup` tools and
