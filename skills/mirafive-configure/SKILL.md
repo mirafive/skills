@@ -31,7 +31,7 @@ credentials separate.
 `save_setup` changes any part of the document at once, with one approval. Prefer it over single calls
 for a new project, for several changes and for anything that exists already.
 
-1. Take the `revision` from `get_setup`. Send only the parts that change. `goals`, `channels` and
+1. Take the `revision` from `get_setup`. Its `guide` says how the larger parts are written. Send only the parts that change. `goals`, `channels` and
    `funnels` are whole lists: copy every entry that stays, or it is removed.
 2. `preview_setup` with the same arguments, then show the person its `changes` in plain words. Name
    every removal and every change that recomputes past reports.
@@ -95,6 +95,20 @@ Where money comes later or never through MIRA, a goal can carry a value: `valueM
 3. `display.goalValues: true` shows it in the reports as an estimate. It is no revenue: never add the
    two, and say "estimated" whenever you name it. `estimate.withoutValue` counts goals nobody valued.
 4. Ad platforms the project reports its goals to receive the same values. Say so before you change one.
+
+## Metrics of their own
+
+When the person keeps asking for a number no report has, save it in `metrics` instead of working it out
+each time: MIRA counts it, so every assistant and the dashboard give the same answer.
+
+- A metric adds up `of` and divides it by `per`. Cost per demo from Meta: `of` spend and `per` the goal
+  `demo_booked`, both with `platform: meta`. Narrow both sides alike, or the figure compares two things.
+- `platform`, `campaign` and `channel` count what the project's model credits. They take goals of the
+  project only, so make the event a goal first.
+- Set `better` when the person says which way is good. Without it a change stays grey.
+- `query_metrics` answers it as `kpis["metric:<id>"]`. It is missing while it would divide by nothing or
+  by less than 10.00 of spend: say there is not enough data yet, never 0.
+- `display.figures` with `metric:<id>` puts it on the dashboard.
 
 ## Confirm changes
 
