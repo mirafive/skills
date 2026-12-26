@@ -53,7 +53,7 @@ Costs no ad account reports go in with `save_costs`, a source's name and address
 
 `display` decides what the dashboard shows first and `watch` where the project draws its lines:
 
-- `people`, `cards`, `figures` and `range`. The ids for figures are in
+- `people`, `cards`, `figures`, `range` and `lead`. The ids for figures are in
   `get_project` under `profile.kpis`. Leave a part alone unless the person misses something or never
   looks at it. `null` gives cards and figures back to the defaults.
 - `minChange` and `minCases` say when a change is worth a notice. Raise them where the person gets
@@ -61,6 +61,27 @@ Costs no ad account reports go in with `save_costs`, a source's name and address
 - `attribution.decayDays`, `positionFirst` and `positionLast` change what every past visit was
   credited with. Propose them only with a reason in the business, such as a long time to decide,
   and never to make a channel look better.
+
+## Profit
+
+`profit` says what a payment costs the business, so MIRA counts what stays: revenue without VAT, less the
+goods, each order, each payment and all advertising. Propose it to whoever sells goods or services.
+
+1. Ask for the numbers, one topic at a time, and take only what the person says. Look up nothing and guess
+   nothing: a cost left at `null` is named in every report, a wrong one is not.
+   - The margin after buying or making the goods, on the price without VAT. Only products that differ
+     need their own `margin` or `costMinor` (`get_products` gives their ids).
+   - `taxRate` for payments that do not say their VAT, such as invoices from Stripe. Shopify says its own.
+   - What an order costs to send and pack, and what the payment provider takes.
+   - Whether returned goods can be sold again.
+2. A person often knows a price with VAT. Say that the document wants amounts without it, and convert only
+   after they agree.
+3. After saving, read `query_metrics`. `profitParts` shows every part. Where `profit` is null,
+   `profitParts.unknown` names what is missing: ask for that and nothing else.
+4. Offer `display.lead: profit` when the person wants the overview to start with it. With
+   `breakEvenRoas` you can propose a `targets.roas` that earns its cost back.
+
+This is no bookkeeping: rent, wages and taxes on income are in none of it. Say so when it matters.
 
 ## Confirm changes
 
