@@ -39,8 +39,28 @@ for a new project, for several changes and for anything that exists already.
    project: read it again and rebuild the change, never resend the old one.
 4. To take it back, `save_setup` with the current revision and the earlier answer's `undo` as `restore`.
 
-`display.people` decides what the overview says about people: `customers` who bought again, visitors
-`returning`, or people `known` by name. Leave it on `auto` unless the person wants another one.
+The document also holds `segments`, `alerts`, `traffic` and `recordings`:
+
+- Keep the `id` of a segment or an alert that stays. Without its `id` it counts as a new one.
+- A new alert mails the person you act for. Other recipients, Slack, Teams and webhooks are chosen
+  in the dashboard. `set_my_mails` turns that person's own weekly report and source mails on or off.
+- `traffic` decides what counts as a visit. Show the person how a change moves past numbers.
+- Recordings only get stricter here: less of the traffic, stricter masking, more protected pages. A
+  person switches them on and takes protection off in the dashboard. Do not work around that.
+
+Costs no ad account reports go in with `save_costs`, a source's name and addresses with
+`update_source`.
+
+`display` decides what the dashboard shows first and `watch` where the project draws its lines:
+
+- `people`, `cards`, `figures` and `range`. The ids for figures are in
+  `get_project` under `profile.kpis`. Leave a part alone unless the person misses something or never
+  looks at it. `null` gives cards and figures back to the defaults.
+- `minChange` and `minCases` say when a change is worth a notice. Raise them where the person gets
+  news about noise. The statistical test behind a notice stays in any case.
+- `attribution.decayDays`, `positionFirst` and `positionLast` change what every past visit was
+  credited with. Propose them only with a reason in the business, such as a long time to decide,
+  and never to make a channel look better.
 
 ## Confirm changes
 
@@ -105,6 +125,6 @@ for a new project, for several changes and for anything that exists already.
 - **Note.** Use `create_annotation` with a project-local day and short factual text.
   Exclude personal data and secrets. A date marks a change without establishing causation.
 
-Use the dashboard for billing, membership, credentials, traffic settings, alert delivery,
-approvals and deleting a project, a source or a segment. State what is active,
+Use the dashboard for billing, membership, credentials, who an alert reaches, approvals and
+deleting a project or a source. State what is active,
 what still needs a person and what can be checked after processing.
