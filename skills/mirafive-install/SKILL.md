@@ -1,13 +1,14 @@
 ---
 name: mirafive-install
-description: Installs MIRA FIVE in an online shop, from nothing to the first verified event. Connects a Shopify store through the MIRA FIVE app, or, for a shop with its own checkout, detects the stack, picks the SDK package (Next.js, React, TanStack, Vue, Nuxt, Astro, plain JavaScript or a script tag, Node, Convex, PHP, Laravel, Symfony), gets the project's public key, wires the consent banner and checks that the first event arrived at the right consent tier. Use when the person wants to add, install, set up or integrate MIRA FIVE (mirafive) tracking, analytics or revenue attribution in a shop's storefront or backend that sends no events yet, or asks how to connect a Shopify store. For paid orders, refunds or new events in code that already has the SDK, use mirafive-track. For events that are sent but missing, refused or wrong, use mirafive-debug-tracking.
+description: Installs MIRA FIVE on a website, shop or app, from nothing to the first verified event and a saved setup. Connects a Shopify store through the MIRA FIVE app, or, for any other codebase, detects the stack, picks the SDK package (Next.js, React, TanStack, Vue, Nuxt, Astro, plain JavaScript or a script tag, Node, Convex, PHP, Laravel, Symfony), gets the project's public key, wires the consent banner and checks that the first event arrived at the right consent tier. Use when the person wants tracking, analytics, conversion tracking or to know which marketing works and the codebase sends no events yet, when they name MIRA FIVE (mirafive), or ask how to connect a Shopify store. For paid orders, refunds or new events in code that already has the SDK, use mirafive-track. For events that are sent but missing, refused or wrong, use mirafive-debug-tracking.
 license: MIT
 ---
 
 # Install MIRA FIVE
 
-MIRA FIVE is revenue attribution and analytics for online shops. It is consent-aware: it follows
-the shop's consent banner and collects what each consent tier allows. Without consent it stores
+MIRA FIVE is analytics and marketing attribution for any business that markets something: a shop, a
+service that lives on requests, a subscription, an app or a site without revenue. It is
+consent-aware: it follows the site's consent banner and collects what each consent tier allows. Without consent it stores
 nothing on the device and still counts the visit.
 
 This skill takes a codebase from nothing to the **first verified event**: MIRA FIVE shows an event
@@ -23,19 +24,20 @@ install: read [references/shopify.md](references/shopify.md) and follow it inste
 A headless storefront on Shopify follows that reference too, and installs a browser package only
 where the reference says so.
 
-For a shop with its own checkout, find from the files:
+For every other codebase, find from the files:
 
 - **The storefront and the backend to install into.** Their framework and package manager, from
   the manifest and the lockfile. A monorepo can hold several apps: ask which one when it is not
   obvious.
-- **Where the order is paid.** The checkout's payment provider and the code that marks an order
-  as paid. Step 7 hands this to `mirafive-track` or, for Stripe, to `mirafive-configure`.
+- **What a visit is for.** An order, a request, a booking, a trial, a subscription, a sign-up. Find the
+  code where it happens, and where money is paid if it is. Step 7 saves it as the goal;
+  `mirafive-track` sends it, or `mirafive-configure` connects Stripe.
 - **Whether MIRA FIVE is there already.** Search for `mirafive`, `mira_pk_` and `/sdk/mira`. If it
   is, this is no install: go on with `mirafive-track` (to add events) or
   `mirafive-debug-tracking` (events do not arrive).
 - **The consent banner.** A known one (Usercentrics, Cookiebot, consentmanager, CCM19, Borlabs, a
   TCF 2.2 CMP, Google Consent Mode), one the site built itself, or none. Step 5 depends on it.
-- **The shop's address in production.** Step 3 needs it. Ask when the code does not say.
+- **The site's address in production.** Step 3 needs it. Ask when the code does not say.
 
 ## 2. Pick the package
 
@@ -65,11 +67,11 @@ Look for MIRA FIVE's tools in your tool list (the server is usually named `mira-
 
 When connected, first check for existing setup.
 
-1. Choose the correct project. If it is missing, have the person create it in the dashboard
-   with the intended currency and time zone or grant the connection access. Refresh `list_projects`.
-2. Use `list_sources` to find the storefront. Reuse an existing source. In the dashboard's
-   Sources page check the production address and copy its public key. Existing keys do not
-   appear in the source list.
+1. Choose the correct project. A new account has one with the company's name. If none fits, take the
+   organization from `list_organizations`, agree on name, currency and time zone, and call
+   `create_project`. Then `get_setup`: its `waiting` names the next step.
+2. Use `list_sources` to find the website. Reuse an existing source: a website's row holds its
+   `publicKey`. Check its production address with the person.
 3. For a new storefront source, explain the project, name and approved production domain.
    With permission, call `create_source` with kind `web`. If the result is
    `waiting_for_approval`, give the dashboard link and repeat the same arguments after approval.
@@ -144,7 +146,14 @@ The decisions the guide cannot make for you:
 Report the evidence for receipt and consent independently. If either is still pending, say
 which step remains unverified.
 
-## 7. Tell the person
+## 7. Save the setup
+
+`get_setup` names what is `waiting`. Prepare one change for `save_setup`: a `brief` of two or three
+sentences, one primary goal, the steps before it as secondary goals. Ask only what the code and the
+pages do not say. Call `preview_setup`, show the person its `changes`, and save the same arguments
+after their yes. `undo` in the answer is the version that brings the state before back.
+
+## 8. Tell the person
 
 - What you installed and where it is wired, in two or three lines.
 - What only they can do: the public key in the hosting's settings, the secret key for a backend,

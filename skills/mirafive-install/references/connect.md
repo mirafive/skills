@@ -19,7 +19,7 @@ The server's address is `https://app.mirafive.io/mcp` (Streamable HTTP, sign-in 
 The dashboard has the same steps with one-press links on the project's AI assistants page.
 
 On the screen that asks what to allow, the person picks the organizations and, in each, every
-project (new ones too) or the ones they choose, and ticks "Changes settings" if you should create
+project (new ones too) or the ones they choose, and ticks "Changes" if you should create
 the source. Most clients list the new tools only
 after a reconnect or in a new session: check with `list_projects` before you go on.
 
@@ -31,8 +31,11 @@ Pass the tool's own sentence on to the person; it says what to change. The usual
   paid plan and organization policy. Use the manual setup when writes are unavailable.
 - **The role cannot perform the action.** Respect the refusal. A project member can
   add a collection source with write access. An owner or admin connects a platform.
-- **`list_projects` is empty.** The connection covers no project yet: the person adds one to it in
-  Settings, AI assistants, or creates the project in the dashboard first.
+- **`list_projects` is empty.** Take the organization from `list_organizations` and add the project
+  with `create_project`. It refuses on a connection to chosen projects: then the person adds the
+  project in the dashboard, or connects again and keeps every project selected.
+- **`save_setup` is missing.** The connection is older than the tool, or changes are not allowed:
+  the person connects the assistant again with "Changes" on.
 
 None of these blocks the install. Go on by hand and come back to the tools for the check.
 

@@ -10,11 +10,11 @@ It also adds the skills below. A skill is a folder of instructions for one job, 
 | --- | --- |
 | `mirafive-analyze` | Answers a shop's marketing and revenue questions with MIRA FIVE reports. |
 | `mirafive-campaign-links` | Builds and audits campaign URLs for MIRA FIVE and investigates why traffic lands in the wrong channel or cannot be matched to ad spend. |
-| `mirafive-configure` | Reviews and configures a shop's MIRA FIVE project through MCP. |
+| `mirafive-configure` | Reviews and configures a MIRA FIVE project through MCP, for a shop, a service, a subscription, an app or a site without revenue. |
 | `mirafive-debug-tracking` | Diagnoses missing, delayed, rejected or duplicated tracking in MIRA FIVE. |
 | `mirafive-experiments` | Runs A/B tests with MIRA FIVE from the idea to the clean-up, checking first whether the site has enough visitors, writing the variants into the site's code, starting the test after a person's yes and explaining the verdict. |
 | `mirafive-funnels` | Builds and reads a shop's MIRA FIVE funnels, the sequence from product view through cart and checkout to the order. |
-| `mirafive-install` | Installs MIRA FIVE in an online shop, from nothing to the first verified event. |
+| `mirafive-install` | Installs MIRA FIVE on a website, shop or app, from nothing to the first verified event and a saved setup. |
 | `mirafive-reviews` | Writes a shop's weekly marketing review, a client report for a shop, an explanation of a revenue change or a recommendation about an ad budget from MIRA FIVE. |
 | `mirafive-segments` | Previews, saves and applies a shop's MIRA FIVE segments using event, visit, revenue, acquisition, trait and funnel conditions. |
 | `mirafive-sessions` | Investigates what happened in visits to a shop's MIRA FIVE project, where shoppers struggled and what visits that ended in an order had in common. |
