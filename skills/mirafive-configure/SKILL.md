@@ -120,6 +120,16 @@ each time: MIRA counts it, so every assistant and the dashboard give the same an
 - `display.channelNames` takes the words the business uses, such as `{"paid_search": "Google Ads"}`. A
   name stands for the whole channel, so it must fit everything in it. Ids stay the same in every call.
 
+## Several projects of one organization
+
+Someone who runs many sites or clients wants them to start alike. `save_defaults` decides what every new
+project of an organization begins with: `fromProject` takes it from one that is set up well, `defaults`
+writes it out. Existing projects never change with it. Goals, funnels, segments and the brief belong to
+one business and are not part of it. Offer it when the person sets up their second project.
+
+The person sees all of a project's decisions, and every change with a way back, under Settings,
+Configuration.
+
 ## Confirm changes
 
 1. Read the current tool list. Setup writes require the connection's `setup` tools and
