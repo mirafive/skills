@@ -1,6 +1,6 @@
 ---
 name: mirafive-configure
-description: Reviews and configures a MIRA FIVE project through MCP, for a shop, a service, a subscription, an app or a site without revenue. Use to change the whole configuration in one step or undo it, to set up data sources, connect a Shopify store, the Stripe account of an own checkout, Meta, Google Ads, TikTok or Search Console, test a signed shop webhook, define conversions and channel rules, assign the products ads promote, save checkout funnels or segments, add an annotation or check which changes belong in the dashboard. For application code use mirafive-install or mirafive-track.
+description: Reviews and configures a MIRA FIVE project through MCP, for a shop, a service, a subscription, an app or a site without revenue. Use to change the whole configuration in one step or undo it, to set up data sources, connect a Shopify store, the Stripe account of an own checkout, Meta, Google Ads, TikTok or Search Console, test a signed shop webhook, define conversions and channel rules, assign the products ads promote, set up a dashboard of the numbers a person wants to see, save checkout funnels or segments, add an annotation or check which changes belong in the dashboard. For application code use mirafive-install or mirafive-track.
 license: MIT
 ---
 
@@ -53,14 +53,27 @@ Costs no ad account reports go in with `save_costs`, a source's name and address
 
 `display` decides what the dashboard shows first and `watch` where the project draws its lines:
 
-- `people`, `cards`, `figures`, `range` and `lead`. The ids for figures are in
+- `people`, `figures`, `range` and `lead`. The ids for figures are in
   `get_project` under `profile.kpis`. Leave a part alone unless the person misses something or never
-  looks at it. `null` gives cards and figures back to the defaults.
+  looks at it. `null` gives the figures back to the defaults.
 - `minChange` and `minCases` say when a change is worth a notice. Raise them where the person gets
   news about noise. The statistical test behind a notice stays in any case.
 - `attribution.decayDays`, `positionFirst` and `positionLast` change what every past visit was
   credited with. Propose them only with a reason in the business, such as a long time to decide,
   and never to make a channel look better.
+
+## Set up a dashboard
+
+A dashboard is a page of cards the whole project opens first: the Overview, or one beside it.
+
+1. Ask the person one question: what do they want to know every morning? Take their words, not a list of
+   figures. If they have no answer, propose one from `get_project`'s brief and conversions.
+2. `get_dashboards` has what is there and every figure this project can show.
+3. `save_dashboard` with six to ten cards, the most important first. Leave out sizes: the layout is done.
+   Put the person's reason into `why`, in their language. Without `dashboard` it adds a new one, so nobody
+   loses the page they know. Change the Overview only where the person asked for that.
+4. Give them the `url` of the answer. In the dashboard they keep it or take it back with one press, and
+   move, resize and change cards themselves.
 
 ## Profit
 

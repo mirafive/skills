@@ -153,6 +153,9 @@ sentences, one primary goal, the steps before it as secondary goals. Ask only wh
 pages do not say. Call `preview_setup`, show the person its `changes`, and save the same arguments
 after their yes. `undo` in the answer is the version that brings the state before back.
 
+Then ask what the person wants to know every morning and set up their dashboard with `save_dashboard`:
+six to ten cards from the figures of `get_dashboards`, the most important first, without sizes.
+
 ## 8. Tell the person
 
 - What you installed and where it is wired, in two or three lines.
